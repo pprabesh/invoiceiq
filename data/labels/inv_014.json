@@ -1,0 +1,247 @@
+{
+  "invoice_number": "AK-9806",
+  "invoice_date": "2026-01-15",
+  "due_date": "2026-01-15",
+  "po_number": null,
+  "vendor_name": "Goodwin and Sons",
+  "vendor_address": "960 Clark Parkways, Vanessaport, M47 3SU",
+  "vendor_tax_id": "GB 453 7838 30",
+  "bill_to_name": "Patel, Anderson and Griffin",
+  "bill_to_address": "Flat 04, Amber Islands, Robinsonport, UB39 5XB",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Security audit",
+      "quantity": 12.0,
+      "unit_price": 5619.21,
+      "amount": 67430.52
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 1.0,
+      "unit_price": 162.76,
+      "amount": 162.76
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 5.0,
+      "unit_price": 347.4,
+      "amount": 1737.0
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 3.0,
+      "unit_price": 205.54,
+      "amount": 616.62
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 80.49,
+      "amount": 80.49
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 4.0,
+      "unit_price": 276.79,
+      "amount": 1107.16
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 3.0,
+      "unit_price": 38.22,
+      "amount": 114.66
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 3.0,
+      "unit_price": 111.48,
+      "amount": 334.44
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 5.0,
+      "unit_price": 711.33,
+      "amount": 3556.65
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 1.5,
+      "unit_price": 90.64,
+      "amount": 135.96
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 12.0,
+      "unit_price": 328.6,
+      "amount": 3943.2
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 4.0,
+      "unit_price": 84.75,
+      "amount": 339.0
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 5.0,
+      "unit_price": 24.77,
+      "amount": 123.85
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 2.0,
+      "unit_price": 262.5,
+      "amount": 525.0
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 12.0,
+      "unit_price": 818.83,
+      "amount": 9825.96
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 4.0,
+      "unit_price": 77.75,
+      "amount": 311.0
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 2.0,
+      "unit_price": 41.96,
+      "amount": 83.92
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 5.0,
+      "unit_price": 316.11,
+      "amount": 1580.55
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 12.0,
+      "unit_price": 236.6,
+      "amount": 2839.2
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 4.0,
+      "unit_price": 50.32,
+      "amount": 201.28
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 3.0,
+      "unit_price": 1140.14,
+      "amount": 3420.42
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 1.5,
+      "unit_price": 188.68,
+      "amount": 283.02
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 2.0,
+      "unit_price": 205.0,
+      "amount": 410.0
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 5.0,
+      "unit_price": 98.96,
+      "amount": 494.8
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 5.0,
+      "unit_price": 81.78,
+      "amount": 408.9
+    },
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 1.0,
+      "unit_price": 76.44,
+      "amount": 76.44
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 10.0,
+      "unit_price": 48.05,
+      "amount": 480.5
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 1.0,
+      "unit_price": 363.36,
+      "amount": 363.36
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 12.0,
+      "unit_price": 442.51,
+      "amount": 5310.12
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 72.57,
+      "amount": 72.57
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 12.0,
+      "unit_price": 322.25,
+      "amount": 3867.0
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 10.0,
+      "unit_price": 487.01,
+      "amount": 4870.1
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 1.0,
+      "unit_price": 1199.57,
+      "amount": 1199.57
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 20.0,
+      "unit_price": 176.99,
+      "amount": 3539.8
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 4.0,
+      "unit_price": 157.18,
+      "amount": 628.72
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 4.0,
+      "unit_price": 124.62,
+      "amount": 498.48
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 1.0,
+      "unit_price": 194.75,
+      "amount": 194.75
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 12.0,
+      "unit_price": 1142.92,
+      "amount": 13715.04
+    }
+  ],
+  "subtotal": 134882.81,
+  "discount": 13488.28,
+  "tax": 24278.91,
+  "total": 145673.44,
+  "payment_terms": "Due on receipt"
+}

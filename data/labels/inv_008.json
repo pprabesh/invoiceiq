@@ -1,0 +1,55 @@
+{
+  "invoice_number": "RE-2026-0008",
+  "invoice_date": "2026-04-21",
+  "due_date": null,
+  "po_number": "PO-57728",
+  "vendor_name": "Heydrich OHG mbH",
+  "vendor_address": "Holtweg 82, 89045 Sonneberg",
+  "vendor_tax_id": "DE585304352",
+  "bill_to_name": "Bachmann P\u00f6litz AG",
+  "bill_to_address": "Thomas-Henck-Platz 5/9, 03114 Zerbst",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 1.0,
+      "unit_price": 482.29,
+      "amount": 482.29
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 0.5,
+      "unit_price": 203.7,
+      "amount": 101.85
+    },
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 1.0,
+      "unit_price": 581.26,
+      "amount": 581.26
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 5.0,
+      "unit_price": 29.71,
+      "amount": 148.55
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 8.0,
+      "unit_price": 229.93,
+      "amount": 1839.44
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 3.0,
+      "unit_price": 1956.82,
+      "amount": 5870.46
+    }
+  ],
+  "subtotal": 9023.85,
+  "discount": null,
+  "tax": 1714.53,
+  "total": 10738.38,
+  "payment_terms": null
+}

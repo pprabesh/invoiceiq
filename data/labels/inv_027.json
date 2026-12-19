@@ -1,0 +1,55 @@
+{
+  "invoice_number": "364274",
+  "invoice_date": "2026-10-31",
+  "due_date": "2026-11-30",
+  "po_number": null,
+  "vendor_name": "Bass Ltd",
+  "vendor_address": "USNV Andersen, FPO AA 35970",
+  "vendor_tax_id": null,
+  "bill_to_name": "Hernandez, Robertson and Morales",
+  "bill_to_address": "7912 Foster Rest Apt. 740, Port Bryan, CA 03267",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Data migration (hours)",
+      "quantity": 0.5,
+      "unit_price": 139.89,
+      "amount": 69.94
+    },
+    {
+      "description": "Security audit",
+      "quantity": 1.0,
+      "unit_price": 6274.29,
+      "amount": 6274.29
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 4.0,
+      "unit_price": 55.34,
+      "amount": 221.36
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 3.0,
+      "unit_price": 233.09,
+      "amount": 699.27
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 0.5,
+      "unit_price": 351.81,
+      "amount": 175.91
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 12.0,
+      "unit_price": 175.52,
+      "amount": 2106.24
+    }
+  ],
+  "subtotal": 9547.01,
+  "discount": null,
+  "tax": 0.0,
+  "total": 9547.01,
+  "payment_terms": "Net 30"
+}

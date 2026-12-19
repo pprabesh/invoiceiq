@@ -1,0 +1,61 @@
+{
+  "invoice_number": "298659",
+  "invoice_date": "2026-03-04",
+  "due_date": "2026-04-18",
+  "po_number": null,
+  "vendor_name": "Jones, Bell and Gray",
+  "vendor_address": "8063 Margaret Islands, Michaelhaven, WI 27278",
+  "vendor_tax_id": null,
+  "bill_to_name": "Keller, Shah and Bell",
+  "bill_to_address": "3715 Silva Roads Apt. 749, Davisborough, MT 24005",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 20.0,
+      "unit_price": 28.52,
+      "amount": 570.4
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 2.0,
+      "unit_price": 433.29,
+      "amount": 866.58
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 3.0,
+      "unit_price": 202.68,
+      "amount": 608.04
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 3.0,
+      "unit_price": 639.07,
+      "amount": 1917.21
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 2.0,
+      "unit_price": 258.29,
+      "amount": 516.58
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 1.5,
+      "unit_price": 253.04,
+      "amount": 379.56
+    },
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 3.0,
+      "unit_price": 80.44,
+      "amount": 241.32
+    }
+  ],
+  "subtotal": 5099.69,
+  "discount": 764.95,
+  "tax": 314.27,
+  "total": 4649.01,
+  "payment_terms": "Net 45"
+}

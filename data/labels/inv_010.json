@@ -1,0 +1,43 @@
+{
+  "invoice_number": "B9240/10",
+  "invoice_date": "2026-10-27",
+  "due_date": "2026-10-27",
+  "po_number": null,
+  "vendor_name": "Schmitt-Johnson",
+  "vendor_address": "8969 James Path, Toddland, ND 86573",
+  "vendor_tax_id": "77-2108141",
+  "bill_to_name": "Singleton Ltd",
+  "bill_to_address": "0337 Carter Vista Apt. 531, Lauraview, MO 06447",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 0.5,
+      "unit_price": 101.49,
+      "amount": 50.74
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 6.5,
+      "unit_price": 156.96,
+      "amount": 1020.24
+    },
+    {
+      "description": "Security audit",
+      "quantity": 10.0,
+      "unit_price": 5688.95,
+      "amount": 56889.5
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 0.5,
+      "unit_price": 131.97,
+      "amount": 65.98
+    }
+  ],
+  "subtotal": 58026.46,
+  "discount": null,
+  "tax": 2901.32,
+  "total": 60927.78,
+  "payment_terms": "Due on receipt"
+}

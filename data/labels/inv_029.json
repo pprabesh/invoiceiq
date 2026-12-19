@@ -1,0 +1,37 @@
+{
+  "invoice_number": "HS-5071",
+  "invoice_date": "2026-03-23",
+  "due_date": "2026-04-22",
+  "po_number": null,
+  "vendor_name": "Thompson-Porter",
+  "vendor_address": "Studio 70p, Naomi Forest, New Brettmouth, W9 2PS",
+  "vendor_tax_id": "GB 008 0623 20",
+  "bill_to_name": "Wright-Howarth",
+  "bill_to_address": "Studio 93, Liam Lodge, South Jack, BD66 1WZ",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Courier delivery",
+      "quantity": 1.0,
+      "unit_price": 19.46,
+      "amount": 19.46
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 3.0,
+      "unit_price": 185.47,
+      "amount": 556.41
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 1.0,
+      "unit_price": 25.96,
+      "amount": 25.96
+    }
+  ],
+  "subtotal": 601.83,
+  "discount": null,
+  "tax": 120.37,
+  "total": 722.2,
+  "payment_terms": "Net 30"
+}

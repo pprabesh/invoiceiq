@@ -1,0 +1,61 @@
+{
+  "invoice_number": "RE-2026-0013",
+  "invoice_date": "2026-06-04",
+  "due_date": "2026-06-04",
+  "po_number": null,
+  "vendor_name": "Hande Heuser e.G.",
+  "vendor_address": "Brit-Otto-Platz 78-42, 38194 Hildesheim",
+  "vendor_tax_id": "DE423468535",
+  "bill_to_name": "Wulff GmbH & Co. OHG",
+  "bill_to_address": "Heidi-Tlustek-Platz 56/47, 24677 Wolmirstedt",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Data migration (hours)",
+      "quantity": 8.0,
+      "unit_price": 151.61,
+      "amount": 1212.88
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 1.0,
+      "unit_price": 1635.92,
+      "amount": 1635.92
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 5.0,
+      "unit_price": 920.14,
+      "amount": 4600.7
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 1.0,
+      "unit_price": 830.1,
+      "amount": 830.1
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 3.0,
+      "unit_price": 565.32,
+      "amount": 1695.96
+    },
+    {
+      "description": "Security audit",
+      "quantity": 5.0,
+      "unit_price": 8990.94,
+      "amount": 44954.7
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 1.0,
+      "unit_price": 27.74,
+      "amount": 27.74
+    }
+  ],
+  "subtotal": 54958.0,
+  "discount": null,
+  "tax": 10442.02,
+  "total": 65400.02,
+  "payment_terms": "Due on receipt"
+}

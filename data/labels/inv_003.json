@@ -1,0 +1,247 @@
+{
+  "invoice_number": "RE-2026-0003",
+  "invoice_date": "2026-05-26",
+  "due_date": "2026-05-26",
+  "po_number": null,
+  "vendor_name": "Ullrich Stiffel Stiftung & Co. KG",
+  "vendor_address": "Ludger-Ladeck-Allee 5, 50188 Plauen",
+  "vendor_tax_id": "DE338750047",
+  "bill_to_name": "Wulf GmbH",
+  "bill_to_address": "Isa-Stiffel-Platz 34/66, 83043 Eisenach",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Data migration (hours)",
+      "quantity": 0.5,
+      "unit_price": 214.06,
+      "amount": 107.03
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 1.5,
+      "unit_price": 181.09,
+      "amount": 271.63
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 1.0,
+      "unit_price": 588.22,
+      "amount": 588.22
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 1.0,
+      "unit_price": 935.49,
+      "amount": 935.49
+    },
+    {
+      "description": "Security audit",
+      "quantity": 5.0,
+      "unit_price": 8376.12,
+      "amount": 41880.6
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 1.0,
+      "unit_price": 507.87,
+      "amount": 507.87
+    },
+    {
+      "description": "Security audit",
+      "quantity": 12.0,
+      "unit_price": 3583.79,
+      "amount": 43005.48
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 5.0,
+      "unit_price": 296.36,
+      "amount": 1481.8
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 5.0,
+      "unit_price": 58.53,
+      "amount": 292.65
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 5.0,
+      "unit_price": 2890.1,
+      "amount": 14450.5
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 1.0,
+      "unit_price": 131.29,
+      "amount": 131.29
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 2.0,
+      "unit_price": 40.81,
+      "amount": 81.62
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 1.0,
+      "unit_price": 25.09,
+      "amount": 25.09
+    },
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 1.0,
+      "unit_price": 405.52,
+      "amount": 405.52
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 6.5,
+      "unit_price": 215.31,
+      "amount": 1399.52
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 12.0,
+      "unit_price": 47.51,
+      "amount": 570.12
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 0.5,
+      "unit_price": 119.25,
+      "amount": 59.62
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 12.0,
+      "unit_price": 1420.19,
+      "amount": 17042.28
+    },
+    {
+      "description": "Security audit",
+      "quantity": 5.0,
+      "unit_price": 2276.53,
+      "amount": 11382.65
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 8.0,
+      "unit_price": 89.67,
+      "amount": 717.36
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 2.0,
+      "unit_price": 163.3,
+      "amount": 326.6
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 4.0,
+      "unit_price": 1621.6,
+      "amount": 6486.4
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 1.0,
+      "unit_price": 1546.92,
+      "amount": 1546.92
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 173.87,
+      "amount": 173.87
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 1.0,
+      "unit_price": 178.36,
+      "amount": 178.36
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 20.0,
+      "unit_price": 462.36,
+      "amount": 9247.2
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 4.0,
+      "unit_price": 156.66,
+      "amount": 626.64
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 4.0,
+      "unit_price": 513.55,
+      "amount": 2054.2
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 10.0,
+      "unit_price": 2484.83,
+      "amount": 24848.3
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 10.0,
+      "unit_price": 48.87,
+      "amount": 488.7
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 1.5,
+      "unit_price": 110.84,
+      "amount": 166.26
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 3.0,
+      "unit_price": 2175.18,
+      "amount": 6525.54
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 1.0,
+      "unit_price": 34.49,
+      "amount": 34.49
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 12.0,
+      "unit_price": 452.23,
+      "amount": 5426.76
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 12.0,
+      "unit_price": 46.42,
+      "amount": 557.04
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 4.0,
+      "unit_price": 444.2,
+      "amount": 1776.8
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 4.0,
+      "unit_price": 175.35,
+      "amount": 701.4
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 4.0,
+      "unit_price": 541.81,
+      "amount": 2167.24
+    }
+  ],
+  "subtotal": 198669.06,
+  "discount": null,
+  "tax": 37747.12,
+  "total": 236416.18,
+  "payment_terms": "Due on receipt"
+}

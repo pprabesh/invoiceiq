@@ -1,0 +1,55 @@
+{
+  "invoice_number": "708064",
+  "invoice_date": "2026-02-11",
+  "due_date": "2026-04-12",
+  "po_number": "PO-97051",
+  "vendor_name": "Brown, Moran and Spears",
+  "vendor_address": "5388 Bryant Branch, New Nataliemouth, AR 15470",
+  "vendor_tax_id": "99-6194349",
+  "bill_to_name": "Rogers and Sons",
+  "bill_to_address": "4658 Pacheco Meadows, Garciaberg, PR 75465",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Office cleaning service",
+      "quantity": 10.0,
+      "unit_price": 272.45,
+      "amount": 2724.5
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 1.0,
+      "unit_price": 174.35,
+      "amount": 174.35
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 4.0,
+      "unit_price": 250.43,
+      "amount": 1001.72
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 5.0,
+      "unit_price": 310.77,
+      "amount": 1553.85
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 1.0,
+      "unit_price": 2387.88,
+      "amount": 2387.88
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 4.0,
+      "unit_price": 27.18,
+      "amount": 108.72
+    }
+  ],
+  "subtotal": 7951.02,
+  "discount": null,
+  "tax": 556.57,
+  "total": 8507.59,
+  "payment_terms": "Net 60"
+}

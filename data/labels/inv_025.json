@@ -1,0 +1,25 @@
+{
+  "invoice_number": "B7190/02",
+  "invoice_date": "2026-02-16",
+  "due_date": "2026-02-16",
+  "po_number": null,
+  "vendor_name": "Fisher, Mason and Taylor",
+  "vendor_address": "973 Judy Lakes, Port David, AZ 10032",
+  "vendor_tax_id": null,
+  "bill_to_name": "Simon Inc",
+  "bill_to_address": "9095 Mccoy Haven, East Jackmouth, ND 75589",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 1.0,
+      "unit_price": 233.49,
+      "amount": 233.49
+    }
+  ],
+  "subtotal": 233.49,
+  "discount": null,
+  "tax": 14.01,
+  "total": 247.5,
+  "payment_terms": "Due on receipt"
+}

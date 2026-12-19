@@ -1,0 +1,31 @@
+{
+  "invoice_number": "INV-11332",
+  "invoice_date": "2026-01-06",
+  "due_date": "2026-03-07",
+  "po_number": null,
+  "vendor_name": "Craig Ltd",
+  "vendor_address": "526 Lauren Station, Mendezhaven, SC 82599",
+  "vendor_tax_id": null,
+  "bill_to_name": "Graham PLC",
+  "bill_to_address": "18885 Dougherty Rapids Suite 575, New Gail, OR 59474",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 3.0,
+      "unit_price": 869.84,
+      "amount": 2609.52
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 2.0,
+      "unit_price": 423.03,
+      "amount": 846.06
+    }
+  ],
+  "subtotal": 3455.58,
+  "discount": 518.34,
+  "tax": 257.01,
+  "total": 3194.25,
+  "payment_terms": "Net 60"
+}

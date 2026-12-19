@@ -1,0 +1,25 @@
+{
+  "invoice_number": "510583",
+  "invoice_date": "2026-08-30",
+  "due_date": "2026-08-30",
+  "po_number": "PO-23982",
+  "vendor_name": "Hudson Inc",
+  "vendor_address": "77290 Tran Branch, Arnoldville, AL 38941",
+  "vendor_tax_id": null,
+  "bill_to_name": "Ramirez, Martinez and Butler",
+  "bill_to_address": "370 Jorge Ramp Suite 714, Hansenport, FM 58034",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 5.0,
+      "unit_price": 862.3,
+      "amount": 4311.5
+    }
+  ],
+  "subtotal": 4311.5,
+  "discount": 431.15,
+  "tax": 0.0,
+  "total": 3880.35,
+  "payment_terms": "Due on receipt"
+}

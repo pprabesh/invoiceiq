@@ -1,0 +1,67 @@
+{
+  "invoice_number": "584564",
+  "invoice_date": "2026-07-30",
+  "due_date": "2026-07-30",
+  "po_number": null,
+  "vendor_name": "Hawkins, Gonzales and Williams",
+  "vendor_address": "99228 Cooper Vista, Powellland, UT 27939",
+  "vendor_tax_id": null,
+  "bill_to_name": "Jackson Group",
+  "bill_to_address": "237 Kimberly Center, Port Michaelbury, NV 64914",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 1.0,
+      "unit_price": 473.75,
+      "amount": 473.75
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 20.0,
+      "unit_price": 1082.04,
+      "amount": 21640.8
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 3.0,
+      "unit_price": 498.61,
+      "amount": 1495.83
+    },
+    {
+      "description": "Security audit",
+      "quantity": 1.0,
+      "unit_price": 1599.81,
+      "amount": 1599.81
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 5.0,
+      "unit_price": 432.85,
+      "amount": 2164.25
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 4.0,
+      "unit_price": 1908.46,
+      "amount": 7633.84
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 2.0,
+      "unit_price": 967.69,
+      "amount": 1935.38
+    },
+    {
+      "description": "Security audit",
+      "quantity": 12.0,
+      "unit_price": 8786.26,
+      "amount": 105435.12
+    }
+  ],
+  "subtotal": 142378.78,
+  "discount": null,
+  "tax": 9966.51,
+  "total": 152345.29,
+  "payment_terms": "Due on receipt"
+}

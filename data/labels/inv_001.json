@@ -1,0 +1,61 @@
+{
+  "invoice_number": "INV-10037",
+  "invoice_date": "2026-11-19",
+  "due_date": "2026-12-03",
+  "po_number": null,
+  "vendor_name": "Nash, Walker and Massey",
+  "vendor_address": "90426 Smith Landing Apt. 702, New Johnathanburgh, NH 83828",
+  "vendor_tax_id": null,
+  "bill_to_name": "Ross-Lane",
+  "bill_to_address": "8682 Terry Forks, Marshallfort, AR 18083",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 2.0,
+      "unit_price": 184.28,
+      "amount": 368.56
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 3.0,
+      "unit_price": 189.59,
+      "amount": 568.77
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 128.51,
+      "amount": 128.51
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 72.37,
+      "amount": 72.37
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 2.0,
+      "unit_price": 28.05,
+      "amount": 56.1
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 127.72,
+      "amount": 127.72
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 2.0,
+      "unit_price": 532.02,
+      "amount": 1064.04
+    }
+  ],
+  "subtotal": 2386.07,
+  "discount": null,
+  "tax": 190.89,
+  "total": 2576.96,
+  "payment_terms": "Net 14"
+}
