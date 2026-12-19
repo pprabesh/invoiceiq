@@ -6,7 +6,8 @@
 - the rows stored in SQLite and shown in the review screen
 
 Money is stored as float and compared with a 0.01 tolerance in the eval. Optional fields
-are `None` when the value is not printed on the invoice; the eval counts a made-up value
+are required-but-nullable: Claude must return them explicitly, as `null` when the value is
+not printed on the invoice; the eval counts a made-up value
 for a missing field as an error.
 """
 
@@ -30,29 +31,21 @@ class LineItem(BaseModel):
 class Invoice(BaseModel):
     invoice_number: str = Field(description="Invoice identifier exactly as printed")
     invoice_date: date = Field(description="Date the invoice was issued")
-    due_date: date | None = Field(
-        default=None, description="Payment due date; null if not printed"
-    )
-    po_number: str | None = Field(
-        default=None, description="Purchase order number; null if not printed"
-    )
+    due_date: date | None = Field(description="Payment due date; null if not printed")
+    po_number: str | None = Field(description="Purchase order number; null if not printed")
     vendor_name: str = Field(description="Company that issued the invoice")
     vendor_address: str = Field(description="Vendor address, lines joined with ', '")
-    vendor_tax_id: str | None = Field(
-        default=None, description="Vendor VAT / tax ID; null if not printed"
-    )
+    vendor_tax_id: str | None = Field(description="Vendor VAT / tax ID; null if not printed")
     bill_to_name: str = Field(description="Customer being billed")
     bill_to_address: str = Field(description="Bill-to address, lines joined with ', '")
     currency: str = Field(description="ISO 4217 currency code, e.g. USD, EUR, GBP")
     line_items: list[LineItem] = Field(description="Every billed line, across all pages")
     subtotal: float = Field(description="Sum before discount and tax")
-    discount: float | None = Field(
-        default=None, description="Discount amount as a positive number; null if none"
-    )
+    discount: float | None = Field(description="Discount amount as a positive number; null if none")
     tax: float = Field(description="Total tax amount; 0 if none")
     total: float = Field(description="Amount due")
     payment_terms: str | None = Field(
-        default=None, description="Payment terms as printed, e.g. 'Net 30'; null if none"
+        description="Payment terms as printed, e.g. 'Net 30'; null if none"
     )
 
 
@@ -65,8 +58,8 @@ class FieldNote(BaseModel):
 
     field: str = Field(description="Name of an Invoice field, e.g. 'total'")
     confidence: Confidence
-    page: int | None = Field(default=None, description="1-based page the value came from")
-    note: str | None = Field(default=None, description="Why confidence is not high, if so")
+    page: int | None = Field(description="1-based page the value came from")
+    note: str | None = Field(description="Why confidence is not high, if so")
 
 
 class ExtractionResult(BaseModel):

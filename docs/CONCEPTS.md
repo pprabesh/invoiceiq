@@ -33,3 +33,54 @@ performance (this is called overfitting).
 
 **uv.** A fast Python package manager. `uv sync` creates a virtual environment (`.venv/`, an
 isolated set of packages for this project) and installs exactly the versions in `uv.lock`.
+
+## Step 2: extraction with Claude
+
+**Multimodal PDF input.** Claude accepts a PDF directly. For each page it gets both the text
+layer (if there is one) and an image of the page, so it can read scans and use layout (which
+number sits under "Total") instead of a flat stream of words. That is why there is no separate
+OCR step before Claude here.
+
+**Base64.** A way of writing binary data (like a PDF) as plain text characters so it can travel
+inside a JSON API request.
+
+**Structured output (constrained decoding).** We pass the Pydantic schema to the API, and the
+model's output is constrained to JSON that matches it: every required field present, every
+type right. The SDK then turns that JSON back into a Python `ExtractionResult` object. Without
+this you would parse free text and handle broken JSON yourself.
+
+**Required but nullable.** Fields like `po_number` must always be present in the output, but
+can be `null`. This forces the model to decide "not on the invoice" explicitly, and lets the
+eval catch a made-up PO number.
+
+**System prompt.** Standing instructions sent with every request (the rules for dates, numbers,
+missing fields). The user message carries the specific invoice.
+
+**Prompt caching.** The system prompt is identical for every invoice. Marking it with
+`cache_control` lets the API store its processed form for a few minutes; later requests that
+start with the same text read it from the cache at about 5% of the normal input price and a
+bit faster.
+
+**Tokens and cost.** Models read and write text in tokens (roughly three-quarters of a word).
+You pay per million input tokens and per million output tokens; a page of a PDF costs
+roughly 1,500 to 3,000 input tokens. `extract.py` records tokens and dollars for every
+invoice so the eval can report cost per invoice.
+
+**Model tiers.** Claude comes in sizes. Haiku is the smallest and cheapest (about $0.001 per
+invoice here), Sonnet is in the middle (about $0.02), and Opus is the most capable (about
+$0.04). Extraction defaults to Haiku; the eval measures whether the bigger models are worth it
+on our invoices. Picking the cheapest model that meets the accuracy bar is a normal production
+decision.
+
+**Effort.** A setting that trades thinking depth for speed and cost. Extraction runs at
+`medium`. The eval can show whether `low` is good enough.
+
+**Confidence.** Alongside each value, Claude says how sure it is (high, medium, low) and which
+page it came from. LLM self-reported confidence is not a calibrated probability, so step 4
+checks how well "high" actually predicts "correct" before we trust it to skip human review.
+
+**Fallbacks.** If a safety check declines a request (rare for invoices), the API retries it on
+another model in the same call instead of failing the batch.
+
+**Concurrency.** `--workers 4` sends four invoices at once using threads, because each request
+mostly waits on the network.

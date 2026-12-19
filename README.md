@@ -11,7 +11,12 @@ invoices, and measures its own accuracy with an evaluation harness.
 ```bash
 make setup     # install dependencies with uv
 make data      # regenerate the 40 sample invoices and their answer keys
-make test      # check the dataset is consistent
+make test      # check the dataset and extraction code (no API calls)
+
+cp .env.example .env   # add your ANTHROPIC_API_KEY
+make extract           # extract the 10 dev invoices with Haiku into outputs/haiku/
+make extract MODEL=sonnet   # same with Sonnet, to compare
+uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printed as JSON
 ```
 
 ## Dataset
@@ -29,7 +34,7 @@ invoices (held out for the reported score).
 ## Roadmap
 
 1. [x] Scaffold, invoice schema and synthetic dataset
-2. [ ] Extraction with Claude (structured output, confidence per field)
+2. [x] Extraction with Claude (structured output, confidence per field)
 3. [ ] Validation rules and SQLite store
 4. [ ] Evaluation harness
 5. [ ] Streamlit review screen
