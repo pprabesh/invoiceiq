@@ -17,6 +17,10 @@ cp .env.example .env   # add your ANTHROPIC_API_KEY
 make extract           # extract the 10 dev invoices with Haiku into outputs/haiku/
 make extract MODEL=sonnet   # same with Sonnet, to compare
 make pipeline          # validate + store in invoiceiq.db and print the review queue (reuses outputs/)
+
+make eval                          # score Haiku on the 10 dev invoices
+make eval SPLIT=test               # the 30 held-out invoices (the reported score)
+uv run python eval/run_eval.py --model haiku sonnet --split test --extract   # compare models
 uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printed as JSON
 ```
 
@@ -32,12 +36,20 @@ uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printe
 `data/manifest.json` splits them into 10 **dev** invoices (used to tune prompts) and 30 **test**
 invoices (held out for the reported score).
 
+## How accuracy is measured
+
+`eval/run_eval.py` compares every extracted field with the answer key. IDs must match exactly
+(ignoring case and spaces), money within 0.01, dates exactly, names and addresses with 90%+
+fuzzy similarity, and a value for a field that is not on the invoice counts as wrong. Line items
+are matched one-to-one and scored on precision and recall. It also reports how many invoices
+would be auto-approved and, most importantly, how many of those were wrong.
+
 ## Roadmap
 
 1. [x] Scaffold, invoice schema and synthetic dataset
 2. [x] Extraction with Claude (structured output, confidence per field)
 3. [x] Validation rules and SQLite store
-4. [ ] Evaluation harness
+4. [x] Evaluation harness
 5. [ ] Streamlit review screen
 6. [ ] Q&A across invoices with citations
 7. [ ] Results, demo and write-up
