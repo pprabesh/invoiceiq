@@ -36,6 +36,14 @@ uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printe
 `data/manifest.json` splits them into 10 **dev** invoices (used to tune prompts) and 30 **test**
 invoices (held out for the reported score).
 
+## Review screen
+
+`make app` opens the clerk's review queue: the invoice page on the left, the extracted fields on
+the right, with failed checks and low-confidence fields highlighted. Corrections are saved,
+logged and the invoice approved; approved invoices export to CSV.
+
+![Review screen](docs/review-screen.png)
+
 ## How accuracy is measured
 
 `eval/run_eval.py` compares every extracted field with the answer key. IDs must match exactly
@@ -50,7 +58,7 @@ would be auto-approved and, most importantly, how many of those were wrong.
 2. [x] Extraction with Claude (structured output, confidence per field)
 3. [x] Validation rules and SQLite store
 4. [x] Evaluation harness
-5. [ ] Streamlit review screen
+5. [x] Streamlit review screen
 6. [ ] Q&A across invoices with citations
 7. [ ] Results, demo and write-up
 

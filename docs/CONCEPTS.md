@@ -145,3 +145,26 @@ it isn't, and the review rule should rely on the validation rules instead.
 
 **Cost and latency per invoice.** Read from the API's token counts. Lets you compare models
 on accuracy *per dollar*, which is how the Haiku vs. Sonnet choice gets made.
+
+## Step 5: the review screen
+
+**Streamlit.** A Python library that turns a script into a web app: `st.text_input(...)` draws
+a text box, `st.image(...)` shows a picture. No HTML or JavaScript needed, which is why it is
+popular for internal tools and AI demos. Every click re-runs the script from top to bottom
+with the new values.
+
+**Review queue.** The list of invoices that need a person, filtered by status (needs review,
+auto-approved, approved). The clerk works through it top to bottom.
+
+**Highlighting what matters.** A clerk shouldn't re-check 16 fields on every invoice. The screen
+puts failed checks at the top (red = error, yellow = warning) and marks the specific fields
+Claude was unsure about, so attention goes where the risk is.
+
+**Form validation.** When the clerk saves, edits go through the same Pydantic schema as
+Claude's output. A date like "next Tuesday" is rejected before it reaches the database.
+
+**Export.** Approved invoices download as a CSV file, the format most accounting systems
+(ERPs such as SAP, NetSuite or QuickBooks) can import.
+
+**Caching in Streamlit.** `@st.cache_data` remembers rendered page images, and
+`@st.cache_resource` keeps one database connection, so re-runs after every click stay fast.
