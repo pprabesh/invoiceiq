@@ -136,6 +136,19 @@ class Extraction:
             **self.result.model_dump(mode="json"),
         }
 
+    @classmethod
+    def from_json(cls, data: dict) -> Extraction:
+        """Load a saved outputs/<model>/<doc_id>.json without calling the API again."""
+        return cls(
+            doc_id=data["doc_id"],
+            result=ExtractionResult.model_validate(
+                {"invoice": data["invoice"], "field_notes": data["field_notes"]}
+            ),
+            model=data["model"],
+            seconds=data.get("seconds", 0.0),
+            usage=Usage(**data.get("usage", {})),
+        )
+
 
 def _pdf_block(pdf_path: Path) -> dict:
     data = base64.standard_b64encode(pdf_path.read_bytes()).decode("ascii")
