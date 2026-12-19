@@ -114,3 +114,34 @@ corrections become new labeled examples for improving the prompt.
 
 **Idempotent re-runs.** The pipeline reuses saved extractions in `outputs/` unless you pass
 `--fresh`, so you can change a rule and re-run it for free.
+
+## Step 4: the evaluation harness
+
+**Evaluation harness ("evals").** A repeatable test that measures how well the AI part works,
+the way unit tests measure ordinary code. You change a prompt or a model, run one command, and
+see whether the numbers went up or down. Without it, "it seems to work" is a guess.
+
+**Field-level accuracy.** For each field (total, due date, ...) the share of invoices where the
+extracted value is correct. It shows *where* the model struggles, not just *how much*.
+
+**Fuzzy matching.** Names and addresses can differ in harmless ways ("Singh, Slater and Hudson"
+vs "Singh Slater & Hudson"). A similarity score from 0 to 100 (rapidfuzz) accepts those while
+still rejecting a different company. Amounts and IDs are never fuzzy.
+
+**Precision and recall (line items).** Recall: of the real line items, how many did we find?
+Precision: of the line items we returned, how many were real? Missing a line hurts recall;
+inventing one (like copying the "Subtotal" row as an item) hurts precision.
+
+**Hallucination check.** If the answer key says a field is not on the invoice (null) and the
+model returns a value anyway, that counts as wrong. This catches made-up data.
+
+**Auto-approved but wrong.** The single most important number for a finance team: of the
+invoices the system lets through without a human, how many contain a mistake? A system that
+auto-approves 60% with zero errors is more useful than one that auto-approves 95% with a few.
+
+**Calibration.** Whether the model's confidence means anything: if fields marked "high" are
+right 99% of the time and "low" ones 60%, confidence is useful for routing. If both are 95%,
+it isn't, and the review rule should rely on the validation rules instead.
+
+**Cost and latency per invoice.** Read from the API's token counts. Lets you compare models
+on accuracy *per dollar*, which is how the Haiku vs. Sonnet choice gets made.
