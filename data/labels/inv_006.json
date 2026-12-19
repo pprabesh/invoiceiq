@@ -1,0 +1,247 @@
+{
+  "invoice_number": "INV-10222",
+  "invoice_date": "2026-07-01",
+  "due_date": null,
+  "po_number": null,
+  "vendor_name": "Owens, Mcdaniel and Armstrong",
+  "vendor_address": "813 Fowler Underpass Suite 623, South Teresamouth, SC 62794",
+  "vendor_tax_id": "38-2117740",
+  "bill_to_name": "Wood, Bryan and Myers",
+  "bill_to_address": "4699 Maria Plaza Apt. 289, South Michelehaven, MO 16745",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 12.0,
+      "unit_price": 29.36,
+      "amount": 352.32
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 1.5,
+      "unit_price": 323.59,
+      "amount": 485.38
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 16.0,
+      "unit_price": 185.05,
+      "amount": 2960.8
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 1.0,
+      "unit_price": 57.6,
+      "amount": 57.6
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 1.0,
+      "unit_price": 122.97,
+      "amount": 122.97
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 1.0,
+      "unit_price": 581.87,
+      "amount": 581.87
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 12.0,
+      "unit_price": 2357.54,
+      "amount": 28290.48
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 1.0,
+      "unit_price": 1619.0,
+      "amount": 1619.0
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 2.0,
+      "unit_price": 384.0,
+      "amount": 768.0
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 1.0,
+      "unit_price": 820.65,
+      "amount": 820.65
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 151.2,
+      "amount": 151.2
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 12.0,
+      "unit_price": 145.47,
+      "amount": 1745.64
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 16.0,
+      "unit_price": 233.84,
+      "amount": 3741.44
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 10.0,
+      "unit_price": 41.79,
+      "amount": 417.9
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 12.0,
+      "unit_price": 1709.33,
+      "amount": 20511.96
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 12.0,
+      "unit_price": 45.3,
+      "amount": 543.6
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 12.0,
+      "unit_price": 55.25,
+      "amount": 663.0
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 10.0,
+      "unit_price": 294.99,
+      "amount": 2949.9
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 5.0,
+      "unit_price": 1272.66,
+      "amount": 6363.3
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 2.0,
+      "unit_price": 161.39,
+      "amount": 322.78
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 3.0,
+      "unit_price": 747.76,
+      "amount": 2243.28
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 4.0,
+      "unit_price": 123.31,
+      "amount": 493.24
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 10.0,
+      "unit_price": 141.7,
+      "amount": 1417.0
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 5.0,
+      "unit_price": 2246.85,
+      "amount": 11234.25
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 2.0,
+      "unit_price": 254.89,
+      "amount": 509.78
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 12.0,
+      "unit_price": 331.71,
+      "amount": 3980.52
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 2.0,
+      "unit_price": 310.48,
+      "amount": 620.96
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 6.5,
+      "unit_price": 98.02,
+      "amount": 637.13
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 10.0,
+      "unit_price": 112.85,
+      "amount": 1128.5
+    },
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 5.0,
+      "unit_price": 331.1,
+      "amount": 1655.5
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 3.0,
+      "unit_price": 545.18,
+      "amount": 1635.54
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 1.0,
+      "unit_price": 247.69,
+      "amount": 247.69
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 51.61,
+      "amount": 51.61
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 1.0,
+      "unit_price": 55.71,
+      "amount": 55.71
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 3.0,
+      "unit_price": 534.21,
+      "amount": 1602.63
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 3.0,
+      "unit_price": 332.68,
+      "amount": 998.04
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 12.0,
+      "unit_price": 128.47,
+      "amount": 1541.64
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 4.0,
+      "unit_price": 21.68,
+      "amount": 86.72
+    }
+  ],
+  "subtotal": 103609.53,
+  "discount": 15541.43,
+  "tax": 5504.26,
+  "total": 93572.36,
+  "payment_terms": null
+}

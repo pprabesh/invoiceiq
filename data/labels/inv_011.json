@@ -1,0 +1,43 @@
+{
+  "invoice_number": "INV-10407",
+  "invoice_date": "2026-05-01",
+  "due_date": "2026-05-01",
+  "po_number": "PO-98080",
+  "vendor_name": "Stephens, Ruiz and Fischer",
+  "vendor_address": "Unit 9861 Box 9139, DPO AA 09103",
+  "vendor_tax_id": "37-9214365",
+  "bill_to_name": "Martin, Mcdaniel and Riley",
+  "bill_to_address": "69269 Krystal View Suite 191, New Robertborough, WI 40414",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 10.0,
+      "unit_price": 113.09,
+      "amount": 1130.9
+    },
+    {
+      "description": "Security audit",
+      "quantity": 1.0,
+      "unit_price": 5092.58,
+      "amount": 5092.58
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 3.0,
+      "unit_price": 2394.12,
+      "amount": 7182.36
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 2.0,
+      "unit_price": 184.3,
+      "amount": 368.6
+    }
+  ],
+  "subtotal": 13774.44,
+  "discount": 1377.44,
+  "tax": 991.76,
+  "total": 13388.76,
+  "payment_terms": "Due on receipt"
+}

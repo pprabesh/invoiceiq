@@ -1,0 +1,253 @@
+{
+  "invoice_number": "RE-2026-0033",
+  "invoice_date": "2026-06-26",
+  "due_date": null,
+  "po_number": "PO-43713",
+  "vendor_name": "Karz",
+  "vendor_address": "Bachmannweg 0, 64100 Spremberg",
+  "vendor_tax_id": "DE932573834",
+  "bill_to_name": "Kitzmann GmbH",
+  "bill_to_address": "Hermighausenweg 90/19, 78697 Heinsberg",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 1.0,
+      "unit_price": 84.44,
+      "amount": 84.44
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 1.0,
+      "unit_price": 39.91,
+      "amount": 39.91
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 1.0,
+      "unit_price": 170.25,
+      "amount": 170.25
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 4.0,
+      "unit_price": 23.38,
+      "amount": 93.52
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 165.57,
+      "amount": 165.57
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 5.0,
+      "unit_price": 22.21,
+      "amount": 111.05
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 2.0,
+      "unit_price": 277.38,
+      "amount": 554.76
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 1.0,
+      "unit_price": 1258.58,
+      "amount": 1258.58
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 4.0,
+      "unit_price": 120.78,
+      "amount": 483.12
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 1.0,
+      "unit_price": 279.07,
+      "amount": 279.07
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 2.0,
+      "unit_price": 107.08,
+      "amount": 214.16
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 5.0,
+      "unit_price": 1414.06,
+      "amount": 7070.3
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 4.0,
+      "unit_price": 213.01,
+      "amount": 852.04
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 4.0,
+      "unit_price": 1376.26,
+      "amount": 5505.04
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 12.0,
+      "unit_price": 515.15,
+      "amount": 6181.8
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 20.0,
+      "unit_price": 942.86,
+      "amount": 18857.2
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 1.0,
+      "unit_price": 346.4,
+      "amount": 346.4
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 4.0,
+      "unit_price": 1331.67,
+      "amount": 5326.68
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 12.0,
+      "unit_price": 901.21,
+      "amount": 10814.52
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 1.0,
+      "unit_price": 36.24,
+      "amount": 36.24
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 1.0,
+      "unit_price": 629.85,
+      "amount": 629.85
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 2.0,
+      "unit_price": 257.85,
+      "amount": 515.7
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 1.0,
+      "unit_price": 599.97,
+      "amount": 599.97
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 10.0,
+      "unit_price": 1829.46,
+      "amount": 18294.6
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 10.0,
+      "unit_price": 457.5,
+      "amount": 4575.0
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 4.0,
+      "unit_price": 336.06,
+      "amount": 1344.24
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 3.0,
+      "unit_price": 562.16,
+      "amount": 1686.48
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 2.0,
+      "unit_price": 33.95,
+      "amount": 67.9
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 1.0,
+      "unit_price": 1378.64,
+      "amount": 1378.64
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 12.0,
+      "unit_price": 42.61,
+      "amount": 511.32
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 6.5,
+      "unit_price": 111.67,
+      "amount": 725.86
+    },
+    {
+      "description": "Security audit",
+      "quantity": 5.0,
+      "unit_price": 8188.81,
+      "amount": 40944.05
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 1.0,
+      "unit_price": 334.18,
+      "amount": 334.18
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 0.5,
+      "unit_price": 112.9,
+      "amount": 56.45
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 3.0,
+      "unit_price": 621.77,
+      "amount": 1865.31
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 12.0,
+      "unit_price": 80.53,
+      "amount": 966.36
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 2.0,
+      "unit_price": 155.79,
+      "amount": 311.58
+    },
+    {
+      "description": "Laptop docking station",
+      "quantity": 12.0,
+      "unit_price": 231.58,
+      "amount": 2778.96
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 20.0,
+      "unit_price": 38.39,
+      "amount": 767.8
+    }
+  ],
+  "subtotal": 136798.9,
+  "discount": null,
+  "tax": 25991.79,
+  "total": 162790.69,
+  "payment_terms": null
+}

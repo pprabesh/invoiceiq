@@ -1,0 +1,61 @@
+{
+  "invoice_number": "HM-1382",
+  "invoice_date": "2026-04-04",
+  "due_date": "2026-04-18",
+  "po_number": null,
+  "vendor_name": "Campbell-Martin",
+  "vendor_address": "Flat 11, Wood Wall, East Georgiaville, OL0Y 8SF",
+  "vendor_tax_id": "GB 773 7972 76",
+  "bill_to_name": "Bartlett-Porter",
+  "bill_to_address": "6 Edwards Mill, Smithfort, PE0 0RD",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Legal review (hours)",
+      "quantity": 1.5,
+      "unit_price": 283.57,
+      "amount": 425.36
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 1.0,
+      "unit_price": 843.53,
+      "amount": 843.53
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 2.0,
+      "unit_price": 158.91,
+      "amount": 317.82
+    },
+    {
+      "description": "Translation services (per 1,000 words)",
+      "quantity": 1.0,
+      "unit_price": 140.15,
+      "amount": 140.15
+    },
+    {
+      "description": "Support retainer",
+      "quantity": 1.0,
+      "unit_price": 1864.43,
+      "amount": 1864.43
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 12.0,
+      "unit_price": 74.43,
+      "amount": 893.16
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 5.0,
+      "unit_price": 500.6,
+      "amount": 2503.0
+    }
+  ],
+  "subtotal": 6987.45,
+  "discount": 698.75,
+  "tax": 1257.74,
+  "total": 7546.44,
+  "payment_terms": "Net 14"
+}

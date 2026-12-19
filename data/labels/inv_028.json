@@ -1,0 +1,67 @@
+{
+  "invoice_number": "RE-2026-0028",
+  "invoice_date": "2026-06-19",
+  "due_date": "2026-06-19",
+  "po_number": "PO-56812",
+  "vendor_name": "Schottin GmbH",
+  "vendor_address": "Schmiedeckeallee 576, 72609 Brand",
+  "vendor_tax_id": "DE836949235",
+  "bill_to_name": "Otto Klotz GmbH & Co. KG",
+  "bill_to_address": "Fliegnergasse 33, 85915 Feuchtwangen",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 131.31,
+      "amount": 131.31
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 3.0,
+      "unit_price": 1251.36,
+      "amount": 3754.08
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 3.0,
+      "unit_price": 46.37,
+      "amount": 139.11
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 4.0,
+      "unit_price": 37.79,
+      "amount": 151.16
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 1.0,
+      "unit_price": 241.95,
+      "amount": 241.95
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 20.0,
+      "unit_price": 821.5,
+      "amount": 16430.0
+    },
+    {
+      "description": "Training workshop (per attendee)",
+      "quantity": 12.0,
+      "unit_price": 313.84,
+      "amount": 3766.08
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 1.0,
+      "unit_price": 793.98,
+      "amount": 793.98
+    }
+  ],
+  "subtotal": 25407.67,
+  "discount": null,
+  "tax": 4827.46,
+  "total": 30235.13,
+  "payment_terms": "Due on receipt"
+}

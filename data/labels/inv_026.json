@@ -1,0 +1,31 @@
+{
+  "invoice_number": "INV-10962",
+  "invoice_date": "2026-02-03",
+  "due_date": null,
+  "po_number": "PO-90416",
+  "vendor_name": "Hernandez, Thomas and Rodriguez",
+  "vendor_address": "87948 Pamela Plaza Apt. 091, East Brianside, WA 84048",
+  "vendor_tax_id": "68-3408743",
+  "bill_to_name": "Gordon-Huynh",
+  "bill_to_address": "0843 Choi Glens Suite 089, Dudleybury, DE 57994",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 1.0,
+      "unit_price": 886.21,
+      "amount": 886.21
+    },
+    {
+      "description": "Catering for team event",
+      "quantity": 3.0,
+      "unit_price": 1732.79,
+      "amount": 5198.37
+    }
+  ],
+  "subtotal": 6084.58,
+  "discount": null,
+  "tax": 380.29,
+  "total": 6464.87,
+  "payment_terms": null
+}

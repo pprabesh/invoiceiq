@@ -1,0 +1,322 @@
+[
+  {
+    "id": "inv_001",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_002",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_003",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 2,
+    "split": "dev"
+  },
+  {
+    "id": "inv_004",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_005",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": true,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_006",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 2,
+    "split": "test"
+  },
+  {
+    "id": "inv_007",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_008",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_009",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_010",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_011",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_012",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_013",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_014",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 2,
+    "split": "test"
+  },
+  {
+    "id": "inv_015",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_016",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_017",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_018",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_019",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_020",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_021",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_022",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_023",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_024",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_025",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_026",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_027",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_028",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_029",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_030",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_031",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_032",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_033",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 2,
+    "split": "test"
+  },
+  {
+    "id": "inv_034",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_035",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": true,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_036",
+    "source": "synthetic",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "test"
+  },
+  {
+    "id": "inv_037",
+    "source": "synthetic",
+    "layout": "modern",
+    "scanned": true,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_038",
+    "source": "synthetic",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_039",
+    "source": "synthetic",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  },
+  {
+    "id": "inv_040",
+    "source": "synthetic",
+    "layout": "compact",
+    "scanned": false,
+    "pages": 1,
+    "split": "dev"
+  }
+]

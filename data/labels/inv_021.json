@@ -1,0 +1,25 @@
+{
+  "invoice_number": "INV-10777",
+  "invoice_date": "2026-01-20",
+  "due_date": "2026-02-19",
+  "po_number": "PO-23289",
+  "vendor_name": "Taylor and Sons",
+  "vendor_address": "037 Paul Drives, Port Darius, MH 55427",
+  "vendor_tax_id": null,
+  "bill_to_name": "Patel Inc",
+  "bill_to_address": "Unit 5951 Box 8158, DPO AP 22062",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Support retainer",
+      "quantity": 5.0,
+      "unit_price": 2874.12,
+      "amount": 14370.6
+    }
+  ],
+  "subtotal": 14370.6,
+  "discount": 1437.06,
+  "tax": 0.0,
+  "total": 12933.54,
+  "payment_terms": "Net 30"
+}

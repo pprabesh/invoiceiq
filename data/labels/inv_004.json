@@ -1,0 +1,67 @@
+{
+  "invoice_number": "GS-7576",
+  "invoice_date": "2026-04-10",
+  "due_date": "2026-05-25",
+  "po_number": null,
+  "vendor_name": "Singh, Slater and Hudson",
+  "vendor_address": "Studio 8, Shaun Summit, South Bernardfort, S6 9RL",
+  "vendor_tax_id": "GB 220 2972 99",
+  "bill_to_name": "Mason, Stewart and Anderson",
+  "bill_to_address": "821 Abigail Terrace, Rosemouth, CT1 9WL",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Office cleaning service",
+      "quantity": 4.0,
+      "unit_price": 579.3,
+      "amount": 2317.2
+    },
+    {
+      "description": "Data migration (hours)",
+      "quantity": 1.0,
+      "unit_price": 142.05,
+      "amount": 142.05
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 10.0,
+      "unit_price": 68.51,
+      "amount": 685.1
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 10.0,
+      "unit_price": 635.85,
+      "amount": 6358.5
+    },
+    {
+      "description": "Freight shipping",
+      "quantity": 1.0,
+      "unit_price": 517.96,
+      "amount": 517.96
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 6.5,
+      "unit_price": 144.97,
+      "amount": 942.3
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 1.0,
+      "unit_price": 236.02,
+      "amount": 236.02
+    },
+    {
+      "description": "USB-C cables, pack of 10",
+      "quantity": 2.0,
+      "unit_price": 33.34,
+      "amount": 66.68
+    }
+  ],
+  "subtotal": 11265.81,
+  "discount": 1689.87,
+  "tax": 1915.19,
+  "total": 11491.13,
+  "payment_terms": "Net 45"
+}

@@ -5,3 +5,35 @@ flags anything uncertain for an accounts-payable clerk to review, answers questi
 invoices, and measures its own accuracy with an evaluation harness.
 
 > Work in progress. Built one step at a time; see the roadmap below.
+
+## Quick start
+
+```bash
+make setup     # install dependencies with uv
+make data      # regenerate the 40 sample invoices and their answer keys
+make test      # check the dataset is consistent
+```
+
+## Dataset
+
+`data/generate.py` creates 40 synthetic invoices with exact answer keys (`data/labels/`):
+
+- 5 layouts with different labels ("Invoice #", "Ref", "Bill No."), US, German and UK formats
+- European numbers and dates (`1.234,56 EUR`, `26.05.2026`) and ambiguous UK dates (`10/04/2026`)
+- discounts, missing PO numbers and due dates, and 4 multi-page invoices
+- 10 image-only "scans" with skew, blur and noise (no text layer, so OCR or vision is required)
+
+`data/manifest.json` splits them into 10 **dev** invoices (used to tune prompts) and 30 **test**
+invoices (held out for the reported score).
+
+## Roadmap
+
+1. [x] Scaffold, invoice schema and synthetic dataset
+2. [ ] Extraction with Claude (structured output, confidence per field)
+3. [ ] Validation rules and SQLite store
+4. [ ] Evaluation harness
+5. [ ] Streamlit review screen
+6. [ ] Q&A across invoices with citations
+7. [ ] Results, demo and write-up
+
+New terms are explained in plain language in [docs/CONCEPTS.md](docs/CONCEPTS.md).

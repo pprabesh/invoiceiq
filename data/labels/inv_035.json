@@ -1,0 +1,67 @@
+{
+  "invoice_number": "B8909/04",
+  "invoice_date": "2026-04-24",
+  "due_date": "2026-06-08",
+  "po_number": "PO-91470",
+  "vendor_name": "Gonzalez, Hays and Robbins",
+  "vendor_address": "41262 Peggy Lights Suite 979, Lake Davidmouth, AR 03408",
+  "vendor_tax_id": null,
+  "bill_to_name": "Vang Ltd",
+  "bill_to_address": "267 Brenda Square, Anthonyport, DC 83452",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 1.0,
+      "unit_price": 267.89,
+      "amount": 267.89
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 5.0,
+      "unit_price": 142.54,
+      "amount": 712.7
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 5.0,
+      "unit_price": 144.17,
+      "amount": 720.85
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 5.0,
+      "unit_price": 40.84,
+      "amount": 204.2
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 20.0,
+      "unit_price": 2616.35,
+      "amount": 52327.0
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 1.0,
+      "unit_price": 2068.0,
+      "amount": 2068.0
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 5.0,
+      "unit_price": 36.91,
+      "amount": 184.55
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 1.0,
+      "unit_price": 152.11,
+      "amount": 152.11
+    }
+  ],
+  "subtotal": 56637.3,
+  "discount": 5663.73,
+  "tax": 3058.41,
+  "total": 54031.98,
+  "payment_terms": "Net 45"
+}

@@ -1,0 +1,49 @@
+{
+  "invoice_number": "INV-11147",
+  "invoice_date": "2026-04-26",
+  "due_date": null,
+  "po_number": "PO-60948",
+  "vendor_name": "Fox-Long",
+  "vendor_address": "6713 Joseph Manors Suite 915, New Steven, KY 94696",
+  "vendor_tax_id": "40-7366096",
+  "bill_to_name": "Anderson-Charles",
+  "bill_to_address": "0732 Jones Shores Suite 888, Whiteland, NV 97086",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 57.49,
+      "amount": 57.49
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 3.0,
+      "unit_price": 467.37,
+      "amount": 1402.11
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 12.0,
+      "unit_price": 47.77,
+      "amount": 573.24
+    },
+    {
+      "description": "Maintenance contract (quarterly)",
+      "quantity": 12.0,
+      "unit_price": 2926.92,
+      "amount": 35123.04
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 2.0,
+      "unit_price": 275.36,
+      "amount": 550.72
+    }
+  ],
+  "subtotal": 37706.6,
+  "discount": null,
+  "tax": 2356.66,
+  "total": 40063.26,
+  "payment_terms": null
+}
