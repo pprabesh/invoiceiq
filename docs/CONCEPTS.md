@@ -66,8 +66,14 @@ You pay per million input tokens and per million output tokens; a page of a PDF 
 roughly 1,500 to 3,000 input tokens. `extract.py` records tokens and dollars for every
 invoice so the eval can report cost per invoice.
 
+**Model tiers.** Claude comes in sizes. Haiku is the smallest and cheapest (about $0.001 per
+invoice here), Sonnet is in the middle (about $0.02), and Opus is the most capable (about
+$0.04). Extraction defaults to Haiku; the eval measures whether the bigger models are worth it
+on our invoices. Picking the cheapest model that meets the accuracy bar is a normal production
+decision.
+
 **Effort.** A setting that trades thinking depth for speed and cost. Extraction runs at
-`medium`, the default on Claude Opus 5.5. The eval can show whether `low` is good enough.
+`medium`. The eval can show whether `low` is good enough.
 
 **Confidence.** Alongside each value, Claude says how sure it is (high, medium, low) and which
 page it came from. LLM self-reported confidence is not a calibrated probability, so step 4

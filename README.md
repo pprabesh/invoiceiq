@@ -14,7 +14,8 @@ make data      # regenerate the 40 sample invoices and their answer keys
 make test      # check the dataset and extraction code (no API calls)
 
 cp .env.example .env   # add your ANTHROPIC_API_KEY
-make extract           # extract the 10 dev invoices into outputs/
+make extract           # extract the 10 dev invoices with Haiku into outputs/haiku/
+make extract MODEL=sonnet   # same with Sonnet, to compare
 uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printed as JSON
 ```
 

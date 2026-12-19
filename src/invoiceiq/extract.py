@@ -12,8 +12,13 @@ How it works:
    back into an `ExtractionResult` object.
 3. The system prompt is the same for every invoice, so it is cached (prompt caching):
    later calls read it from the cache at a fraction of the price.
-4. `fallbacks="default"` lets the API retry on another model if a safety check declines a
-   request, so one odd invoice does not stop a batch run.
+4. On Sonnet and Opus, `fallbacks="default"` lets the API retry on another model if a safety
+   check declines a request, so one odd invoice does not stop a batch run. (Haiku has no
+   server-side fallback; a decline there raises ExtractionError.)
+
+The default model is Claude Haiku 5.5, the cheapest: about $0.001 per invoice. Pass
+`--model sonnet` or `--model opus` to compare; the eval (step 4) reports accuracy and cost
+for each so the choice is based on data.
 """
 
 from __future__ import annotations
@@ -32,8 +37,15 @@ from dotenv import load_dotenv
 
 from invoiceiq.schema import ExtractionResult
 
-MODEL = "claude-opus-5-5"
+MODELS = {
+    "haiku": "claude-haiku-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "opus": "claude-opus-5-5",
+}
+MODEL = MODELS["haiku"]
 EFFORT = "medium"
+# Models that accept the server-side `fallbacks` parameter.
+FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5"}
 MAX_TOKENS = 16000
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
@@ -136,7 +148,8 @@ def _pdf_block(pdf_path: Path) -> dict:
 def build_request(pdf_path: Path, model: str = MODEL, effort: str = EFFORT) -> dict:
     """The keyword arguments for client.beta.messages.parse (kept separate so tests can
     check the request without calling the API)."""
-    return {
+    model = MODELS.get(model, model)
+    request = {
         "model": model,
         "max_tokens": MAX_TOKENS,
         "system": [{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
@@ -148,9 +161,11 @@ def build_request(pdf_path: Path, model: str = MODEL, effort: str = EFFORT) -> d
         ],
         "output_config": {"effort": effort},
         "output_format": ExtractionResult,
-        "betas": [FALLBACK_BETA],
-        "fallbacks": "default",
     }
+    if model in FALLBACK_MODELS:
+        request["betas"] = [FALLBACK_BETA]
+        request["fallbacks"] = "default"
+    return request
 
 
 def extract_invoice(
@@ -160,6 +175,7 @@ def extract_invoice(
     effort: str = EFFORT,
 ) -> Extraction:
     pdf_path = Path(pdf_path)
+    model = MODELS.get(model, model)
     client = client or anthropic.Anthropic()
     start = time.perf_counter()
     response = client.beta.messages.parse(**build_request(pdf_path, model, effort))
@@ -207,7 +223,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("files", nargs="*", help="PDF files (default: a split from the manifest)")
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--all", action="store_true", help="every invoice in the manifest")
-    parser.add_argument("--model", default=MODEL)
+    parser.add_argument(
+        "--model", default=MODEL, help="haiku (default), sonnet, opus, or a full model id"
+    )
     parser.add_argument("--effort", default=EFFORT)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", type=Path, default=OUTPUT_DIR)

@@ -54,9 +54,21 @@ def _result() -> ExtractionResult:
     return ExtractionResult(invoice=_label(), field_notes=notes)
 
 
-def test_request_sends_pdf_schema_cache_and_fallbacks():
+def test_default_request_uses_haiku_without_fallbacks():
     req = build_request(PDF)
-    assert req["model"] == MODEL
+    assert req["model"] == MODEL == "claude-haiku-5-5"
+    assert "fallbacks" not in req and "betas" not in req
+
+
+@pytest.mark.parametrize("alias", ["sonnet", "opus"])
+def test_bigger_models_get_fallbacks(alias):
+    req = build_request(PDF, model=alias)
+    assert req["model"] == f"claude-{alias}-5-5"
+    assert req["betas"] == [FALLBACK_BETA] and req["fallbacks"] == "default"
+
+
+def test_request_sends_pdf_schema_and_cache():
+    req = build_request(PDF)
     doc, text = req["messages"][0]["content"]
     assert doc["type"] == "document" and doc["source"]["media_type"] == "application/pdf"
     assert "\n" not in doc["source"]["data"]
@@ -64,8 +76,7 @@ def test_request_sends_pdf_schema_cache_and_fallbacks():
     assert req["system"][0]["cache_control"] == {"type": "ephemeral"}
     assert req["output_format"] is ExtractionResult
     assert req["output_config"] == {"effort": "medium"}
-    assert req["betas"] == [FALLBACK_BETA] and req["fallbacks"] == "default"
-    assert "thinking" not in req  # Opus 5.5: thinking is always on, effort controls depth
+    assert "thinking" not in req  # thinking is adaptive by default; effort controls depth
 
 
 def test_extract_returns_result_usage_and_cost():
@@ -73,8 +84,9 @@ def test_extract_returns_result_usage_and_cost():
     ex = extract_invoice(PDF, client=client)
     assert ex.doc_id == "inv_001"
     assert ex.result.invoice == _label()
-    # 3000*4 + 1200*20 + 800*0.20 per million tokens
-    assert ex.cost_usd == pytest.approx((12000 + 24000 + 160) / 1e6)
+    assert ex.model == "claude-haiku-5-5"
+    # 3000*0.10 + 1200*0.50 + 800*0.01 per million tokens
+    assert ex.cost_usd == pytest.approx((300 + 600 + 8) / 1e6)
     out = ex.to_json()
     assert out["invoice"]["invoice_number"] == _label().invoice_number
     json.dumps(out)  # serializable
