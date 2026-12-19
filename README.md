@@ -16,6 +16,7 @@ make test      # check the dataset and extraction code (no API calls)
 cp .env.example .env   # add your ANTHROPIC_API_KEY
 make extract           # extract the 10 dev invoices with Haiku into outputs/haiku/
 make extract MODEL=sonnet   # same with Sonnet, to compare
+make pipeline          # validate + store in invoiceiq.db and print the review queue (reuses outputs/)
 uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printed as JSON
 ```
 
@@ -35,7 +36,7 @@ invoices (held out for the reported score).
 
 1. [x] Scaffold, invoice schema and synthetic dataset
 2. [x] Extraction with Claude (structured output, confidence per field)
-3. [ ] Validation rules and SQLite store
+3. [x] Validation rules and SQLite store
 4. [ ] Evaluation harness
 5. [ ] Streamlit review screen
 6. [ ] Q&A across invoices with citations

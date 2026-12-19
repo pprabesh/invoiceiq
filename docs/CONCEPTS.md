@@ -84,3 +84,33 @@ another model in the same call instead of failing the batch.
 
 **Concurrency.** `--workers 4` sends four invoices at once using threads, because each request
 mostly waits on the network.
+
+## Step 3: validation rules and the database
+
+**Validation rules (business rules).** Plain code checks that need no AI: line items must add
+up to the subtotal, subtotal minus discount plus tax must equal the total, the due date can't
+be before the invoice date. An invoice is a self-checking document, so a misread digit usually
+breaks one of these sums. This is a cheap, deterministic second opinion on the model.
+
+**Errors vs. warnings.** An error (the total doesn't add up) always sends the invoice to review.
+A warning (an unusual tax rate) is shown to the clerk but doesn't block on its own.
+
+**Human in the loop / straight-through processing.** Invoices that pass every rule and have
+only high-confidence fields go straight through ("auto-approved"); the rest wait for a person.
+The business goal is to maximize the straight-through share without letting errors through,
+and step 4 measures exactly that.
+
+**SQLite.** A full SQL database stored in a single file (`invoiceiq.db`), built into Python.
+No server to install, which is ideal for a prototype. The same SQL would run on PostgreSQL in
+production.
+
+**Denormalized columns.** Each invoice is stored once as complete JSON (easy to reload) and
+again as separate columns like `vendor_name` and `total` (easy to query). The duplication is
+deliberate: step 6 answers "how much did we pay each vendor?" with one SQL query.
+
+**Audit trail.** Every change a clerk makes is written to the `corrections` table with the old
+and new value and a timestamp. Finance teams need to know who changed what, and the
+corrections become new labeled examples for improving the prompt.
+
+**Idempotent re-runs.** The pipeline reuses saved extractions in `outputs/` unless you pass
+`--fresh`, so you can change a rule and re-run it for free.
