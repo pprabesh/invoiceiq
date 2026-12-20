@@ -247,6 +247,7 @@
   ],
   "subtotal": 136798.9,
   "discount": null,
+  "shipping": null,
   "tax": 25991.79,
   "total": 162790.69,
   "payment_terms": null

@@ -1,0 +1,62 @@
+{
+  "invoice_number": "CN-9482",
+  "invoice_date": "2026-06-26",
+  "due_date": "2026-08-25",
+  "po_number": "PO-53476",
+  "vendor_name": "Begum, Knight and Davies",
+  "vendor_address": "Flat 44, Price Glens, Seanbury, LE6N 0RG",
+  "vendor_tax_id": "GB 397 5736 56",
+  "bill_to_name": "Chapman-Harvey",
+  "bill_to_address": "908 Watkins Motorway, East Joshuatown, B38 7DW",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Legal review (hours)",
+      "quantity": 4.0,
+      "unit_price": 269.84,
+      "amount": 1079.36
+    },
+    {
+      "description": "Warehouse storage (per pallet)",
+      "quantity": 20.0,
+      "unit_price": 21.55,
+      "amount": 431.0
+    },
+    {
+      "description": "Cloud hosting - monthly plan",
+      "quantity": 10.0,
+      "unit_price": 584.51,
+      "amount": 5845.1
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 10.0,
+      "unit_price": 94.0,
+      "amount": 940.0
+    },
+    {
+      "description": "Consulting services (hours)",
+      "quantity": 8.0,
+      "unit_price": 209.24,
+      "amount": 1673.92
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 3.0,
+      "unit_price": 474.97,
+      "amount": 1424.91
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 6.5,
+      "unit_price": 382.0,
+      "amount": 2483.0
+    }
+  ],
+  "subtotal": 13877.29,
+  "discount": null,
+  "shipping": 109.92,
+  "tax": 2775.46,
+  "total": 16762.67,
+  "payment_terms": "Net 60"
+}

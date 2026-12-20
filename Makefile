@@ -9,13 +9,13 @@ setup:          ## install Python dependencies into .venv
 data:           ## regenerate the synthetic invoices, labels and manifest
 	uv run python data/generate.py
 
-extract:        ## extract the dev invoices into outputs/ (needs ANTHROPIC_API_KEY; MODEL=haiku|sonnet|opus)
-	uv run python -m invoiceiq.extract --split dev --model $(MODEL) --out outputs/$(MODEL)
+extract:        ## extract a split into outputs/ (MODEL=haiku|sonnet|opus, SPLIT=dev|test|hard)
+	uv run python -m invoiceiq.extract --split $(SPLIT) --model $(MODEL) --out outputs/$(MODEL)
 
 pipeline:       ## extract (or reuse outputs/), validate and store in invoiceiq.db; prints the review queue
-	uv run python -m invoiceiq.pipeline --split dev --model $(MODEL)
+	uv run python -m invoiceiq.pipeline --split $(SPLIT) --model $(MODEL)
 
-eval:           ## extract any missing invoices, then score against the labels (MODEL=, SPLIT=dev|test|all)
+eval:           ## extract any missing invoices, then score against the labels (MODEL=, SPLIT=dev|test|hard|all)
 	uv run python eval/run_eval.py --model $(MODEL) --split $(SPLIT) --extract
 
 qa-eval:        ## ask Claude questions with known answers about the invoices in invoiceiq.db

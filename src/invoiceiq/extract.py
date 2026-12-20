@@ -72,13 +72,15 @@ Rules:
 - Numbers: return plain numbers. "1.234,56" on a European invoice is 1234.56.
 - currency: the ISO 4217 code (USD, EUR, GBP), even if the invoice prints a symbol.
 - discount: a positive number, or null if there is no discount line.
+- shipping: the shipping, freight or delivery charge below the subtotal, or null if none.
 - tax: the total tax amount; 0 if the invoice shows no tax.
-- Optional fields (due_date, po_number, vendor_tax_id, discount, payment_terms): use null
-  when the value is not printed. Never compute or guess a value that is not on the page.
+- Optional fields (due_date, po_number, vendor_tax_id, discount, shipping, payment_terms):
+  use null when the value is not printed. Never compute or guess a value that is not on the
+  page.
   Do not derive due_date from payment terms.
 - Addresses: join the printed lines with ", ".
 - line_items: every billed line on every page, in order. Do not include subtotal, discount,
-  tax or total rows as line items.
+  shipping, tax or total rows as line items.
 
 field_notes: one entry for every Invoice field (use the field name, e.g. "total", and
 "line_items" for the table). Set confidence to:
@@ -234,7 +236,7 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(description="Extract invoices with Claude")
     parser.add_argument("files", nargs="*", help="PDF files (default: a split from the manifest)")
-    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--split", choices=["dev", "test", "hard"], default="dev")
     parser.add_argument("--all", action="store_true", help="every invoice in the manifest")
     parser.add_argument(
         "--model", default=MODEL, help="haiku (default), sonnet, opus, or a full model id"

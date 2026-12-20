@@ -61,6 +61,7 @@
   ],
   "subtotal": 11265.81,
   "discount": 1689.87,
+  "shipping": null,
   "tax": 1915.19,
   "total": 11491.13,
   "payment_terms": "Net 45"

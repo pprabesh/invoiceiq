@@ -1,0 +1,44 @@
+{
+  "invoice_number": "2849",
+  "invoice_date": "2026-07-24",
+  "due_date": "2026-09-07",
+  "po_number": null,
+  "vendor_name": "Melendez, Foster and Oneal",
+  "vendor_address": "03/92 Bailey Quays, West Michaelbury, ACT, 2920",
+  "vendor_tax_id": "ABN 18 733 000 789",
+  "bill_to_name": "Faulkner-Perry",
+  "bill_to_address": "1 Terri Intersection, Martinside, VIC, 2484",
+  "currency": "AUD",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 10.0,
+      "unit_price": 606.86,
+      "amount": 6068.6
+    },
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 3.0,
+      "unit_price": 1041.17,
+      "amount": 3123.51
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 12.0,
+      "unit_price": 340.59,
+      "amount": 4087.08
+    },
+    {
+      "description": "Credit: returned goods",
+      "quantity": 1.0,
+      "unit_price": -1635.31,
+      "amount": -1635.31
+    }
+  ],
+  "subtotal": 11643.88,
+  "discount": null,
+  "shipping": null,
+  "tax": 1164.39,
+  "total": 12808.27,
+  "payment_terms": "Net 45"
+}

@@ -1,0 +1,56 @@
+{
+  "invoice_number": "B9619/04",
+  "invoice_date": "2026-04-04",
+  "due_date": "2026-04-04",
+  "po_number": "PO-15058",
+  "vendor_name": "Phillips-Peterson",
+  "vendor_address": "53709 Joseph Expressway Apt. 196, East John, TX 79857",
+  "vendor_tax_id": null,
+  "bill_to_name": "Gomez-Nguyen",
+  "bill_to_address": "USNS Love, FPO AE 93441",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Software license (annual, per seat)",
+      "quantity": 3.0,
+      "unit_price": 744.32,
+      "amount": 2232.96
+    },
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 4.0,
+      "unit_price": 249.94,
+      "amount": 999.76
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 5.0,
+      "unit_price": 42.49,
+      "amount": 212.45
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 1.0,
+      "unit_price": 637.18,
+      "amount": 637.18
+    },
+    {
+      "description": "Security audit",
+      "quantity": 1.0,
+      "unit_price": 8429.61,
+      "amount": 8429.61
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 10.0,
+      "unit_price": 717.19,
+      "amount": 7171.9
+    }
+  ],
+  "subtotal": 19683.86,
+  "discount": null,
+  "shipping": null,
+  "tax": 984.19,
+  "total": 20668.05,
+  "payment_terms": "Due on receipt"
+}

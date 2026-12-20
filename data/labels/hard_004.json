@@ -1,0 +1,44 @@
+{
+  "invoice_number": "ER-3276",
+  "invoice_date": "2026-09-22",
+  "due_date": "2026-10-22",
+  "po_number": null,
+  "vendor_name": "Perkins Ltd",
+  "vendor_address": "3 Shannon Extensions, Lake Hilaryborough, LA6 9SS",
+  "vendor_tax_id": "GB 926 1721 81",
+  "bill_to_name": "Baker Inc",
+  "bill_to_address": "Flat 53U, Simpson Union, Huntton, G4S 7JA",
+  "currency": "GBP",
+  "line_items": [
+    {
+      "description": "Network switch, 24-port",
+      "quantity": 1.0,
+      "unit_price": 976.34,
+      "amount": 976.34
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 3.0,
+      "unit_price": 53.64,
+      "amount": 160.92
+    },
+    {
+      "description": "Office cleaning service",
+      "quantity": 10.0,
+      "unit_price": 358.58,
+      "amount": 3585.8
+    },
+    {
+      "description": "Credit note applied",
+      "quantity": 1.0,
+      "unit_price": -245.54,
+      "amount": -245.54
+    }
+  ],
+  "subtotal": 4477.52,
+  "discount": null,
+  "shipping": null,
+  "tax": 895.5,
+  "total": 5373.02,
+  "payment_terms": "Net 30"
+}

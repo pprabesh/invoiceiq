@@ -2,6 +2,7 @@
 
     uv run python eval/run_eval.py --model haiku --split dev          # score outputs/haiku/
     uv run python eval/run_eval.py --model haiku sonnet --extract     # extract missing, compare
+    uv run python eval/run_eval.py --split hard --extract             # the hard invoices
 
 Writes, per model and split:
     eval/results/<model>_<split>.json   all metrics
@@ -96,6 +97,7 @@ def evaluate(alias: str, entries: list[dict]) -> dict:
                 "doc_id": doc_id,
                 "scanned": entry["scanned"],
                 "layout": entry["layout"],
+                "traps": entry.get("traps", []),
                 "all_correct": s.all_correct,
                 "field_acc": mean(s.fields.values()),
                 "needs_review": review,
@@ -144,6 +146,10 @@ def evaluate(alias: str, entries: list[dict]) -> dict:
             level: {"fields": len(hits), "accuracy": mean(hits)}
             for level, hits in sorted(conf_hits.items())
         },
+        "by_trap": {
+            t: group(lambda r, t=t: t in r["traps"])
+            for t in sorted({t for r in rows for t in r["traps"]})
+        },
         "digital": group(lambda r: not r["scanned"]),
         "scanned": group(lambda r: r["scanned"]),
         "cost_per_invoice_usd": mean(costs) if costs else None,
@@ -159,12 +165,22 @@ def write_outputs(alias: str, split: str, m: dict) -> None:
     with open(RESULTS / f"{alias}_{split}_errors.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(
-            ["doc_id", "scanned", "field", "expected", "got", "confidence", "sent_to_review"]
+            [
+                "doc_id",
+                "scanned",
+                "traps",
+                "field",
+                "expected",
+                "got",
+                "confidence",
+                "sent_to_review",
+            ]  # fmt: skip
         )
         for r in m["docs"]:
             for e in r["errors"]:
-                w.writerow([r["doc_id"], r["scanned"], e["field"], e["expected"], e["got"],
-                            e["confidence"], r["needs_review"]])  # fmt: skip
+                w.writerow([r["doc_id"], r["scanned"], " ".join(r["traps"]), e["field"],
+                            e["expected"], e["got"], e["confidence"],
+                            r["needs_review"]])  # fmt: skip
 
 
 def report(alias: str, m: dict) -> str:
@@ -188,6 +204,17 @@ def report(alias: str, m: dict) -> str:
         f"errors caught by review: {_pct(rv['errors_caught_by_review'])}",
         f"- Accuracy by confidence: {cal}",
         "- Weakest fields: " + (", ".join(f"{f} {_pct(v)}" for v, f in worst) or "none"),
+        *(
+            [
+                "- Fully correct by trap: "
+                + ", ".join(
+                    f"{t} {_pct(g['invoices_fully_correct'])} of {g['n']}"
+                    for t, g in m["by_trap"].items()
+                )
+            ]
+            if m["by_trap"]
+            else []
+        ),
         f"- Cost ${m['cost_per_invoice_usd'] or 0:.4f} and {m['seconds_per_invoice'] or 0:.1f}s "
         f"per invoice (total ${m['total_cost_usd']:.2f})",
     ]
@@ -214,7 +241,7 @@ def main(argv: list[str] | None = None) -> None:
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(description="Score extractions against the labels")
     parser.add_argument("--model", nargs="+", default=["haiku"], help="haiku, sonnet, opus")
-    parser.add_argument("--split", choices=["dev", "test", "all"], default="test")
+    parser.add_argument("--split", choices=["dev", "test", "hard", "all"], default="test")
     parser.add_argument("--extract", action="store_true", help="call the API for missing outputs")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args(argv)

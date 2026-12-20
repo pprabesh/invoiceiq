@@ -1,16 +1,24 @@
 """Generate synthetic invoice PDFs with exact ground-truth labels.
 
-    uv run python data/generate.py            # 40 invoices, seed 7
+    uv run python data/generate.py            # 40 standard + 15 hard invoices, seed 7
 
 Writes:
     data/pdfs/inv_XXX.pdf      the invoice (10 of them as noisy image-only "scans")
-    data/labels/inv_XXX.json   ground truth in the Invoice schema
-    data/manifest.json         layout, scanned flag, page count and dev/test split
+    data/pdfs/hard_XXX.pdf     the hard set: each invoice carries 2-3 named traps
+    data/labels/*.json         ground truth in the Invoice schema
+    data/manifest.json         layout, scanned flag, page count, traps and dev/test/hard split
 
 The generator deliberately includes the cases that trip up extraction in real AP work:
 five layouts with different labels, European number and date formats (1.234,56 and
 04.03.2026), ambiguous UK dates (04/03/2026), discounts, multi-page line-item tables,
 missing PO numbers and due dates, and scanned pages with skew, blur and noise.
+
+The hard set (split "hard") adds what real invoices do and the standard set never did:
+shipping below the subtotal, a deposit already paid with a "balance due" line, two tax
+lines, a negative credit line in the table, a "$" that means Australian dollars, a table
+with no header row, extra dates that are not the invoice date, a "RECEIVED" stamp, and
+much messier scans. The standard 40 are generated first with the same random sequence as
+before, so their answer keys do not change.
 """
 
 from __future__ import annotations
@@ -107,6 +115,16 @@ LAYOUTS: tuple[Layout, ...] = (
     ),
 )
 
+# Only used by the hard set, so the standard set keeps its five layouts and random sequence.
+AUSSIE = Layout(
+    name="aussie", title="TAX INVOICE", number_label="Invoice", date_label="Date",
+    due_label="Due", po_label="PO", terms_label="Terms", bill_to_label="Bill to",
+    tax_label="GST", total_label="Total (inc. GST)", date_fmt="%d/%m/%Y", locale="en_AU",
+    currency="AUD", symbol="$", euro_numbers=False, tax_rates=(0.10,), tax_id_prefix="ABN",
+    page=A4, accent=colors.HexColor("#00598a"), header_right=False,
+)
+LAYOUT_BY_NAME = {layout.name: layout for layout in (*LAYOUTS, AUSSIE)}
+
 CATALOG: tuple[tuple[str, float, float, bool], ...] = (
     # description, min price, max price, is service (fractional hours allowed)
     ("Cloud hosting - monthly plan", 49, 900, False),
@@ -153,6 +171,9 @@ def _tax_id(rng: random.Random, layout: Layout) -> str | None:
     if layout.tax_id_prefix == "GB":
         digits = "".join(str(rng.randint(0, 9)) for _ in range(9))
         return f"GB {digits[:3]} {digits[3:7]} {digits[7:]}"
+    if layout.tax_id_prefix == "ABN":
+        d = "".join(str(rng.randint(0, 9)) for _ in range(11))
+        return f"ABN {d[:2]} {d[2:5]} {d[5:8]} {d[8:]}"
     if rng.random() < 0.4:
         return f"{rng.randint(10, 99)}-{rng.randint(1000000, 9999999)}"  # US EIN
     return None
@@ -200,7 +221,9 @@ def make_invoice(rng: random.Random, layout: Layout, idx: int, many_lines: bool)
         "euro": f"{prefix['euro']}{idx:04d}",
         "uk": f"{rng.choice('ABCDEFGH')}{rng.choice('KLMNPQRS')}-{rng.randint(1000, 9999)}",
         "compact": f"{prefix['compact']}{rng.randint(1000, 9999)}/{issued.month:02d}",
-    }[layout.name]
+    }.get(layout.name)
+    if layout.name == "aussie":  # drawn after the dict, so the standard set's draws are unchanged
+        number = f"{rng.randint(1000, 9999)}"
 
     return Invoice(
         invoice_number=number,
@@ -216,10 +239,130 @@ def make_invoice(rng: random.Random, layout: Layout, idx: int, many_lines: bool)
         line_items=items,
         subtotal=subtotal,
         discount=discount,
+        shipping=None,
         tax=tax,
         total=total,
         payment_terms=terms,
     )
+
+
+# ---------------------------------------------------------------------------
+# Hard set
+# ---------------------------------------------------------------------------
+
+TRAPS = (
+    "shipping",          # freight charge below the subtotal (goes in `shipping`)
+    "deposit",           # deposit already paid and a "Balance due" line (total stays the total)
+    "multi_tax",         # two tax lines that must be added up
+    "credit_line",       # a negative credit line inside the item table
+    "symbol_currency",   # "$" only; the ABN, GST and address say it is AUD
+    "no_table_header",   # the item table has no column headings
+    "distractor_dates",  # order and delivery dates printed next to the invoice date
+    "stamp",             # a red "RECEIVED <date>" stamp over the page
+    "messy_scan",        # heavy skew, blur, noise and JPEG artefacts
+)
+
+# (layout, traps) for hard_001 ... hard_015. Every trap appears 3 to 5 times.
+HARD_PLAN: tuple[tuple[str, frozenset[str]], ...] = tuple(
+    (name, frozenset(traps))
+    for name, traps in (
+        ("classic", {"shipping", "distractor_dates"}),
+        ("modern", {"deposit", "no_table_header"}),
+        ("euro", {"multi_tax", "shipping"}),
+        ("uk", {"credit_line", "stamp"}),
+        ("aussie", {"symbol_currency", "shipping"}),
+        ("compact", {"deposit", "messy_scan"}),
+        ("classic", {"multi_tax", "credit_line", "no_table_header"}),
+        ("euro", {"distractor_dates", "deposit"}),
+        ("uk", {"shipping", "messy_scan", "stamp"}),
+        ("aussie", {"symbol_currency", "credit_line", "distractor_dates"}),
+        ("modern", {"multi_tax", "stamp"}),
+        ("compact", {"no_table_header", "distractor_dates", "messy_scan"}),
+        ("classic", {"deposit", "shipping", "multi_tax"}),
+        ("aussie", {"symbol_currency", "deposit", "messy_scan"}),
+        ("euro", {"credit_line", "no_table_header", "stamp"}),
+    )
+)
+
+SECOND_TAX = {  # name -> (first label, rate, second label, rate, split the base?)
+    "classic": ("State tax 6.25%", 0.0625, "County tax 1.5%", 0.015, False),
+    "modern": ("State tax 7%", 0.07, "City tax 0.5%", 0.005, False),
+    "compact": ("State tax 5%", 0.05, "Local tax 1%", 0.01, False),
+    "euro": ("VAT 19%", 0.19, "VAT 7%", 0.07, True),
+    "uk": ("VAT @ 20%", 0.20, "VAT @ 5%", 0.05, True),
+}
+
+
+@dataclass
+class Extras:
+    """What a hard invoice prints beyond the Invoice fields."""
+
+    shipping_label: str = "Shipping"
+    tax_rows: list[tuple[str, float]] | None = None  # None: one row with layout.tax_label
+    deposit: float | None = None
+    no_header: bool = False
+    extra_meta: list[tuple[str, str]] | None = None
+    stamp: str | None = None
+    currency_note: bool = True
+
+
+def make_hard_invoice(
+    rng: random.Random, layout: Layout, idx: int, traps: frozenset[str]
+) -> tuple[Invoice, Extras]:
+    inv = make_invoice(rng, layout, idx, many_lines=False)
+    items = list(inv.line_items)
+    ex = Extras()
+
+    if "credit_line" in traps:
+        credit = -round(sum(i.amount for i in items) * rng.uniform(0.05, 0.15), 2)
+        desc = rng.choice(["Credit: returned goods", "Loyalty credit", "Credit note applied"])
+        items.append(LineItem(description=desc, quantity=1, unit_price=credit, amount=credit))
+
+    subtotal = round(sum(i.amount for i in items), 2)
+    discount = inv.discount and round(subtotal * rng.choice([0.05, 0.1]), 2)
+    taxable = round(subtotal - (discount or 0), 2)
+
+    if "multi_tax" in traps:
+        l1, r1, l2, r2, split = SECOND_TAX[layout.name]
+        base1 = round(taxable * 0.6, 2) if split else taxable
+        base2 = round(taxable - base1, 2) if split else taxable
+        t1, t2 = round(base1 * r1, 2), round(base2 * r2, 2)
+        if split:
+            l1 = f"{l1} on {fmt_money(base1, layout)}"
+            l2 = f"{l2} on {fmt_money(base2, layout)}"
+        ex.tax_rows = [(l1, t1), (l2, t2)]
+        tax = round(t1 + t2, 2)
+    else:
+        tax = round(taxable * rng.choice(layout.tax_rates), 2)
+
+    shipping = None
+    if "shipping" in traps:
+        shipping = round(rng.uniform(12, 180), 2)
+        ex.shipping_label = rng.choice(["Shipping & handling", "Freight", "Delivery"])
+
+    total = round(taxable + (shipping or 0) + tax, 2)
+
+    if "deposit" in traps:
+        ex.deposit = round(total * rng.choice([0.2, 0.25, 0.3, 0.5]), 2)
+    ex.no_header = "no_table_header" in traps
+    if "distractor_dates" in traps:
+        order = inv.invoice_date - timedelta(days=rng.randint(6, 25))
+        delivery = inv.invoice_date - timedelta(days=rng.randint(1, 5))
+        ex.extra_meta = [
+            ("Order date", order.strftime(layout.date_fmt)),
+            ("Delivery date", delivery.strftime(layout.date_fmt)),
+            ("Customer No.", f"C-{rng.randint(10000, 99999)}"),
+        ]
+    if "stamp" in traps:
+        received = inv.invoice_date + timedelta(days=rng.randint(2, 9))
+        ex.stamp = f"RECEIVED {received.strftime('%d %b %Y').upper()}"
+    ex.currency_note = "symbol_currency" not in traps
+
+    inv = inv.model_copy(
+        update={"line_items": items, "subtotal": subtotal, "discount": discount,
+                "shipping": shipping, "tax": tax, "total": total}  # fmt: skip
+    )
+    return Invoice.model_validate(inv.model_dump()), ex
 
 
 # ---------------------------------------------------------------------------
@@ -241,7 +384,8 @@ def fmt_qty(q: float, layout: Layout) -> str:
     return s.replace(".", ",") if layout.euro_numbers else s
 
 
-def render_pdf(inv: Invoice, layout: Layout) -> bytes:
+def render_pdf(inv: Invoice, layout: Layout, extras: Extras | None = None) -> bytes:
+    ex = extras or Extras()
     buf = io.BytesIO()
     width, height = layout.page
     c = canvas.Canvas(buf, pagesize=layout.page)
@@ -293,6 +437,8 @@ def render_pdf(inv: Invoice, layout: Layout) -> bytes:
         meta.append((layout.po_label, inv.po_number))
     if inv.payment_terms:
         meta.append((layout.terms_label, inv.payment_terms))
+    if ex.extra_meta:  # order date first, so the invoice date is not the first date printed
+        meta = [ex.extra_meta[0], *meta[:1], *ex.extra_meta[1:], *meta[1:]]
     my = y
     for label, value in meta:
         c.setFont("Helvetica-Bold", 9.5)
@@ -306,6 +452,10 @@ def render_pdf(inv: Invoice, layout: Layout) -> bytes:
     cols = [margin, width - margin - 230, width - margin - 150, width - margin]
 
     def table_header(ty: float) -> float:
+        if ex.no_header:
+            c.setStrokeColor(accent)
+            c.line(margin, ty + 8, width - margin, ty + 8)
+            return ty - 8
         c.setFillColor(accent)
         c.rect(margin, ty - 5, width - 2 * margin, 18, fill=1, stroke=0)
         c.setFillColor(colors.white)
@@ -346,40 +496,73 @@ def render_pdf(inv: Invoice, layout: Layout) -> bytes:
     rows = [("Subtotal", inv.subtotal)]
     if inv.discount:
         rows.append(("Discount", -inv.discount))
-    rows.append((layout.tax_label, inv.tax))
+    if inv.shipping:
+        rows.append((ex.shipping_label, inv.shipping))
+    rows.extend(ex.tax_rows or [(layout.tax_label, inv.tax)])
     for label, value in rows:
         c.setFont("Helvetica", 9.5)
         c.drawRightString(width - margin - 110, y - 6, label)
         c.drawRightString(width - margin - 6, y - 6, fmt_money(value, layout))
         y -= 15
     c.setFont("Helvetica-Bold", 11)
-    c.drawRightString(width - margin - 110, y - 10, layout.total_label)
+    total_label = "Invoice total" if ex.deposit else layout.total_label
+    c.drawRightString(width - margin - 110, y - 10, total_label)
     c.drawRightString(width - margin - 6, y - 10, fmt_money(inv.total, layout))
+    if ex.deposit:
+        c.setFont("Helvetica", 9.5)
+        c.drawRightString(width - margin - 110, y - 26, "Less deposit received")
+        c.drawRightString(width - margin - 6, y - 26, fmt_money(-ex.deposit, layout))
+        c.setFont("Helvetica-Bold", 12)
+        c.drawRightString(width - margin - 110, y - 44, "Balance due")
+        c.drawRightString(width - margin - 6, y - 44, fmt_money(inv.total - ex.deposit, layout))
+
+    if ex.stamp:
+        c.saveState()
+        c.translate(width / 2 - 60, max(y - 90, 120))
+        c.rotate(14)
+        c.setStrokeColor(colors.HexColor("#c0392b"))
+        c.setFillColor(colors.HexColor("#c0392b"))
+        c.setLineWidth(2)
+        c.roundRect(-8, -10, 200, 32, 4, fill=0, stroke=1)
+        c.setFont("Helvetica-Bold", 15)
+        c.drawString(0, 0, ex.stamp)
+        c.restoreState()
 
     c.setFont("Helvetica", 8)
     c.setFillColor(colors.grey)
-    c.drawString(margin, 50, f"Thank you for your business. Amounts in {inv.currency}.")
+    note = f" Amounts in {inv.currency}." if ex.currency_note else ""
+    c.drawString(margin, 50, f"Thank you for your business.{note}")
     c.save()
     return buf.getvalue()
 
 
-def to_scan(pdf_bytes: bytes, rng: random.Random) -> bytes:
-    """Rasterize each page and add skew, blur, noise and JPEG artefacts. No text layer."""
+def to_scan(pdf_bytes: bytes, rng: random.Random, messy: bool = False) -> bytes:
+    """Rasterize each page and add skew, blur, noise and JPEG artefacts. No text layer.
+
+    messy=True is a bad office scanner: lower resolution, more skew, heavier blur and noise,
+    uneven lighting, and strong JPEG compression.
+    """
+    dpi = 110 if messy else 150
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     pages: list[Image.Image] = []
     for page in doc:
-        pix = page.get_pixmap(dpi=150)
+        pix = page.get_pixmap(dpi=dpi)
         img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("L")
-        img = img.rotate(rng.uniform(-2.0, 2.0), expand=True, fillcolor=255)
-        img = img.filter(ImageFilter.GaussianBlur(radius=rng.uniform(0.3, 0.8)))
+        skew = rng.uniform(2.5, 4.5) * rng.choice([-1, 1]) if messy else rng.uniform(-2.0, 2.0)
+        img = img.rotate(skew, expand=True, fillcolor=255)
+        blur = rng.uniform(0.8, 1.2) if messy else rng.uniform(0.3, 0.8)
+        img = img.filter(ImageFilter.GaussianBlur(radius=blur))
         arr = np.asarray(img, dtype=np.int16)
-        noise = np.random.default_rng(rng.randint(0, 2**31)).normal(0, 12, arr.shape)
-        img = Image.fromarray(np.clip(arr + noise, 0, 255).astype(np.uint8))
+        nrng = np.random.default_rng(rng.randint(0, 2**31))
+        arr = arr + nrng.normal(0, 22 if messy else 12, arr.shape)
+        if messy:  # darker towards one edge, like a page not flat on the glass
+            arr = arr - np.linspace(0, 60, arr.shape[1])[None, :]
+        img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
         jpg = io.BytesIO()
-        img.save(jpg, format="JPEG", quality=55)
+        img.save(jpg, format="JPEG", quality=30 if messy else 55)
         pages.append(Image.open(jpg).convert("RGB"))
     out = io.BytesIO()
-    pages[0].save(out, format="PDF", save_all=True, append_images=pages[1:], resolution=150)
+    pages[0].save(out, format="PDF", save_all=True, append_images=pages[1:], resolution=dpi)
     return out.getvalue()
 
 
@@ -429,14 +612,40 @@ def main() -> None:
                 "scanned": doc_id in scanned,
                 "pages": fitz.open(stream=pdf, filetype="pdf").page_count,
                 "split": "dev" if doc_id in dev else "test",
+                "traps": [],
+            }
+        )
+
+    # Hard set: its own random stream, so adding it changed nothing above.
+    hrng = random.Random(args.seed + 1000)
+    for n, (layout_name, traps) in enumerate(HARD_PLAN, start=1):
+        doc_id = f"hard_{n:03d}"
+        layout = LAYOUT_BY_NAME[layout_name]
+        inv, extras = make_hard_invoice(hrng, layout, 100 + n, traps)
+        pdf = render_pdf(inv, layout, extras)
+        if "messy_scan" in traps:
+            pdf = to_scan(pdf, hrng, messy=True)
+        (pdf_dir / f"{doc_id}.pdf").write_bytes(pdf)
+        (label_dir / f"{doc_id}.json").write_text(
+            json.dumps(inv.model_dump(mode="json"), indent=2) + "\n"
+        )
+        manifest.append(
+            {
+                "id": doc_id,
+                "source": "synthetic-hard",
+                "layout": layout.name,
+                "scanned": "messy_scan" in traps,
+                "pages": fitz.open(stream=pdf, filetype="pdf").page_count,
+                "split": "hard",
+                "traps": sorted(traps),
             }
         )
 
     (ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    n_dev = sum(m["split"] == "dev" for m in manifest)
+    count = {k: sum(m["split"] == k for m in manifest) for k in ("dev", "test", "hard")}
     print(
-        f"Wrote {len(manifest)} invoices ({len(scanned)} scanned, {len(multipage)} multi-page, "
-        f"{n_dev} dev / {len(manifest) - n_dev} test) to {pdf_dir}"
+        f"Wrote {len(manifest)} invoices ({len(scanned)} scanned, {len(multipage)} multi-page; "
+        f"{count['dev']} dev / {count['test']} test / {count['hard']} hard) to {pdf_dir}"
     )
 
 

@@ -5,7 +5,8 @@
     "layout": "classic",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_002",
@@ -13,7 +14,8 @@
     "layout": "modern",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_003",
@@ -21,7 +23,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 2,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_004",
@@ -29,7 +32,8 @@
     "layout": "uk",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_005",
@@ -37,7 +41,8 @@
     "layout": "compact",
     "scanned": true,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_006",
@@ -45,7 +50,8 @@
     "layout": "classic",
     "scanned": false,
     "pages": 2,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_007",
@@ -53,7 +59,8 @@
     "layout": "modern",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_008",
@@ -61,7 +68,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_009",
@@ -69,7 +77,8 @@
     "layout": "uk",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_010",
@@ -77,7 +86,8 @@
     "layout": "compact",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_011",
@@ -85,7 +95,8 @@
     "layout": "classic",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_012",
@@ -93,7 +104,8 @@
     "layout": "modern",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_013",
@@ -101,7 +113,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_014",
@@ -109,7 +122,8 @@
     "layout": "uk",
     "scanned": false,
     "pages": 2,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_015",
@@ -117,7 +131,8 @@
     "layout": "compact",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_016",
@@ -125,7 +140,8 @@
     "layout": "classic",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_017",
@@ -133,7 +149,8 @@
     "layout": "modern",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_018",
@@ -141,7 +158,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_019",
@@ -149,7 +167,8 @@
     "layout": "uk",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_020",
@@ -157,7 +176,8 @@
     "layout": "compact",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_021",
@@ -165,7 +185,8 @@
     "layout": "classic",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_022",
@@ -173,7 +194,8 @@
     "layout": "modern",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_023",
@@ -181,7 +203,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_024",
@@ -189,7 +212,8 @@
     "layout": "uk",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_025",
@@ -197,7 +221,8 @@
     "layout": "compact",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_026",
@@ -205,7 +230,8 @@
     "layout": "classic",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_027",
@@ -213,7 +239,8 @@
     "layout": "modern",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_028",
@@ -221,7 +248,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_029",
@@ -229,7 +257,8 @@
     "layout": "uk",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_030",
@@ -237,7 +266,8 @@
     "layout": "compact",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_031",
@@ -245,7 +275,8 @@
     "layout": "classic",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_032",
@@ -253,7 +284,8 @@
     "layout": "modern",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_033",
@@ -261,7 +293,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 2,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_034",
@@ -269,7 +302,8 @@
     "layout": "uk",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_035",
@@ -277,7 +311,8 @@
     "layout": "compact",
     "scanned": true,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_036",
@@ -285,7 +320,8 @@
     "layout": "classic",
     "scanned": false,
     "pages": 1,
-    "split": "test"
+    "split": "test",
+    "traps": []
   },
   {
     "id": "inv_037",
@@ -293,7 +329,8 @@
     "layout": "modern",
     "scanned": true,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_038",
@@ -301,7 +338,8 @@
     "layout": "euro",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_039",
@@ -309,7 +347,8 @@
     "layout": "uk",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
   },
   {
     "id": "inv_040",
@@ -317,6 +356,194 @@
     "layout": "compact",
     "scanned": false,
     "pages": 1,
-    "split": "dev"
+    "split": "dev",
+    "traps": []
+  },
+  {
+    "id": "hard_001",
+    "source": "synthetic-hard",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "distractor_dates",
+      "shipping"
+    ]
+  },
+  {
+    "id": "hard_002",
+    "source": "synthetic-hard",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "deposit",
+      "no_table_header"
+    ]
+  },
+  {
+    "id": "hard_003",
+    "source": "synthetic-hard",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "multi_tax",
+      "shipping"
+    ]
+  },
+  {
+    "id": "hard_004",
+    "source": "synthetic-hard",
+    "layout": "uk",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "credit_line",
+      "stamp"
+    ]
+  },
+  {
+    "id": "hard_005",
+    "source": "synthetic-hard",
+    "layout": "aussie",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "shipping",
+      "symbol_currency"
+    ]
+  },
+  {
+    "id": "hard_006",
+    "source": "synthetic-hard",
+    "layout": "compact",
+    "scanned": true,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "deposit",
+      "messy_scan"
+    ]
+  },
+  {
+    "id": "hard_007",
+    "source": "synthetic-hard",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "credit_line",
+      "multi_tax",
+      "no_table_header"
+    ]
+  },
+  {
+    "id": "hard_008",
+    "source": "synthetic-hard",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "deposit",
+      "distractor_dates"
+    ]
+  },
+  {
+    "id": "hard_009",
+    "source": "synthetic-hard",
+    "layout": "uk",
+    "scanned": true,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "messy_scan",
+      "shipping",
+      "stamp"
+    ]
+  },
+  {
+    "id": "hard_010",
+    "source": "synthetic-hard",
+    "layout": "aussie",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "credit_line",
+      "distractor_dates",
+      "symbol_currency"
+    ]
+  },
+  {
+    "id": "hard_011",
+    "source": "synthetic-hard",
+    "layout": "modern",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "multi_tax",
+      "stamp"
+    ]
+  },
+  {
+    "id": "hard_012",
+    "source": "synthetic-hard",
+    "layout": "compact",
+    "scanned": true,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "distractor_dates",
+      "messy_scan",
+      "no_table_header"
+    ]
+  },
+  {
+    "id": "hard_013",
+    "source": "synthetic-hard",
+    "layout": "classic",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "deposit",
+      "multi_tax",
+      "shipping"
+    ]
+  },
+  {
+    "id": "hard_014",
+    "source": "synthetic-hard",
+    "layout": "aussie",
+    "scanned": true,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "deposit",
+      "messy_scan",
+      "symbol_currency"
+    ]
+  },
+  {
+    "id": "hard_015",
+    "source": "synthetic-hard",
+    "layout": "euro",
+    "scanned": false,
+    "pages": 1,
+    "split": "hard",
+    "traps": [
+      "credit_line",
+      "no_table_header",
+      "stamp"
+    ]
   }
 ]

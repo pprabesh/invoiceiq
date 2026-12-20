@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS invoices (
     currency        TEXT,
     subtotal        REAL,
     discount        REAL,
+    shipping        REAL,
     tax             REAL,
     total           REAL,
     invoice_json    TEXT NOT NULL,
@@ -74,13 +75,18 @@ def connect(path: str | Path = DEFAULT_DB) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
+    # A database made before step 7 has no shipping column; add it in place.
+    cols = {row["name"] for row in conn.execute("PRAGMA table_info(invoices)")}
+    if "shipping" not in cols:
+        conn.execute("ALTER TABLE invoices ADD COLUMN shipping REAL")
     return conn
 
 
 def _write_invoice(conn: sqlite3.Connection, doc_id: str, inv: Invoice) -> None:
     conn.execute(
         """UPDATE invoices SET invoice_number=?, vendor_name=?, bill_to_name=?, invoice_date=?,
-           due_date=?, po_number=?, currency=?, subtotal=?, discount=?, tax=?, total=?,
+           due_date=?, po_number=?, currency=?, subtotal=?, discount=?, shipping=?, tax=?,
+           total=?,
            invoice_json=? WHERE doc_id=?""",
         (
             inv.invoice_number,
@@ -92,6 +98,7 @@ def _write_invoice(conn: sqlite3.Connection, doc_id: str, inv: Invoice) -> None:
             inv.currency,
             inv.subtotal,
             inv.discount,
+            inv.shipping,
             inv.tax,
             inv.total,
             inv.model_dump_json(),

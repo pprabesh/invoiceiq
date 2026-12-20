@@ -53,7 +53,8 @@ Keep answers short: the answer first, then at most a few lines of supporting det
 TABLES_DOC = """\
 Tables (SQLite):
   invoices(doc_id, status, invoice_number, vendor_name, bill_to_name, invoice_date,
-           due_date, po_number, currency, subtotal, discount, tax, total, model, cost_usd)
+           due_date, po_number, currency, subtotal, discount, shipping, tax, total, model,
+           cost_usd)
     - dates are ISO text 'YYYY-MM-DD'; status is needs_review | auto_approved | approved
   line_items(doc_id, idx, description, quantity, unit_price, amount)
     - join on doc_id"""
@@ -193,8 +194,8 @@ def make_tools(db_path: Path, index: SearchIndex) -> list:
         Args:
             sql: A single SQLite SELECT statement. Tables:
                 invoices(doc_id, status, invoice_number, vendor_name, bill_to_name,
-                invoice_date, due_date, po_number, currency, subtotal, discount, tax,
-                total, model, cost_usd) and line_items(doc_id, idx, description,
+                invoice_date, due_date, po_number, currency, subtotal, discount, shipping,
+                tax, total, model, cost_usd) and line_items(doc_id, idx, description,
                 quantity, unit_price, amount). Dates are 'YYYY-MM-DD' text.
         """
         try:

@@ -37,6 +37,7 @@
   ],
   "subtotal": 58026.46,
   "discount": null,
+  "shipping": null,
   "tax": 2901.32,
   "total": 60927.78,
   "payment_terms": "Due on receipt"
