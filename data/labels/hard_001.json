@@ -1,0 +1,38 @@
+{
+  "invoice_number": "INV-13737",
+  "invoice_date": "2026-11-01",
+  "due_date": "2026-12-16",
+  "po_number": "PO-93047",
+  "vendor_name": "Glass PLC",
+  "vendor_address": "082 Cruz Pine, Andrewsstad, NY 33311",
+  "vendor_tax_id": "45-8146728",
+  "bill_to_name": "Jones Inc",
+  "bill_to_address": "PSC 2651, Box 8076, APO AA 88884",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 12.0,
+      "unit_price": 185.43,
+      "amount": 2225.16
+    },
+    {
+      "description": "Design services (hours)",
+      "quantity": 2.0,
+      "unit_price": 126.85,
+      "amount": 253.7
+    },
+    {
+      "description": "Courier delivery",
+      "quantity": 20.0,
+      "unit_price": 34.84,
+      "amount": 696.8
+    }
+  ],
+  "subtotal": 3175.66,
+  "discount": null,
+  "shipping": 60.69,
+  "tax": 254.05,
+  "total": 3490.4,
+  "payment_terms": "Net 45"
+}

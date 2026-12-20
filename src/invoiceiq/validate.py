@@ -2,7 +2,7 @@
 
 The model can misread a digit or a date. These plain-Python rules catch many of those
 mistakes for free, because an invoice has internal arithmetic: line items add up to the
-subtotal, and subtotal - discount + tax = total. A broken rule, or a field Claude was not
+subtotal, and subtotal - discount + shipping + tax = total. A broken rule, or a field Claude was not
 sure about, sends the invoice to the review queue instead of straight through.
 """
 
@@ -74,22 +74,25 @@ def check_invoice(inv: Invoice, today: date | None = None) -> list[Issue]:
                 "line_items",
             )
 
-    expected_total = inv.subtotal - (inv.discount or 0) + inv.tax
+    expected_total = inv.subtotal - (inv.discount or 0) + (inv.shipping or 0) + inv.tax
     if not _close(expected_total, inv.total):
         add(
             "total_math",
             "error",
-            f"Subtotal - discount + tax = {expected_total:,.2f}, but the total is "
+            f"Subtotal - discount + shipping + tax = {expected_total:,.2f}, but the total is "
             f"{inv.total:,.2f}.",
             "total",
             "subtotal",
             "discount",
+            "shipping",
             "tax",
         )
     if inv.total <= 0:
         add("positive_total", "error", "The total is zero or negative.", "total")
     if inv.discount is not None and inv.discount < 0:
         add("discount_positive", "error", "The discount should be a positive amount.", "discount")
+    if inv.shipping is not None and inv.shipping < 0:
+        add("shipping_positive", "error", "Shipping should be a positive amount.", "shipping")
 
     taxable = inv.subtotal - (inv.discount or 0)
     if taxable > 0 and not 0 <= inv.tax / taxable <= MAX_TAX_RATE:

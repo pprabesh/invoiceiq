@@ -27,7 +27,7 @@ def _alias(model: str) -> str:
 def main(argv: list[str] | None = None) -> None:
     load_dotenv(ROOT / ".env")
     parser = argparse.ArgumentParser(description="Extract, validate and store invoices")
-    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--split", choices=["dev", "test", "hard"], default="dev")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--model", default=_alias(MODEL))
     parser.add_argument("--fresh", action="store_true", help="ignore saved outputs, call the API")

@@ -31,7 +31,9 @@ def rules(inv: Invoice) -> set[str]:
     return {i.rule for i in check_invoice(inv, today=TODAY)}
 
 
-@pytest.mark.parametrize("doc_id", [f"inv_{i:03d}" for i in range(1, 41)])
+@pytest.mark.parametrize(
+    "doc_id", [f"inv_{i:03d}" for i in range(1, 41)] + [f"hard_{i:03d}" for i in range(1, 16)]
+)
 def test_every_correct_label_passes(doc_id):
     assert [i for i in check_invoice(label(doc_id), today=TODAY) if i.severity == "error"] == []
 
@@ -39,6 +41,37 @@ def test_every_correct_label_passes(doc_id):
 def test_wrong_total_is_caught():
     inv = label().model_copy(update={"total": label().total + 10})
     assert "total_math" in rules(inv)
+
+
+def test_shipping_counts_toward_the_total():
+    inv = label("hard_001")  # has freight
+    assert inv.shipping
+    assert "total_math" not in rules(inv)
+    assert "total_math" in rules(inv.model_copy(update={"shipping": None}))
+    assert "shipping_positive" in rules(inv.model_copy(update={"shipping": -inv.shipping}))
+
+
+def test_balance_due_read_as_total_is_caught():
+    inv = label("hard_002")  # deposit paid; label total is the full invoice total
+    assert "total_math" in rules(inv.model_copy(update={"total": round(inv.total * 0.7, 2)}))
+
+
+def test_old_files_without_shipping_still_load():
+    data = label().model_dump(mode="json")
+    del data["shipping"]
+    assert Invoice.model_validate(data).shipping is None
+
+
+def test_old_database_gets_shipping_column(tmp_path):
+    import sqlite3
+
+    db = tmp_path / "old.db"
+    old = sqlite3.connect(db)
+    old.executescript(store.SCHEMA.replace("    shipping        REAL,\n", ""))
+    old.close()
+    conn = store.connect(db)
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(invoices)")}
+    assert "shipping" in cols
 
 
 def test_misread_line_amount_breaks_subtotal():

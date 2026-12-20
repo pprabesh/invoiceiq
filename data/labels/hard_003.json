@@ -1,0 +1,56 @@
+{
+  "invoice_number": "RE-2026-0103",
+  "invoice_date": "2026-04-11",
+  "due_date": "2026-04-25",
+  "po_number": "PO-37945",
+  "vendor_name": "Dietz",
+  "vendor_address": "Ernst-August-Atzler-Ring 7/1, 08284 G\u00fcnzburg",
+  "vendor_tax_id": "DE991493087",
+  "bill_to_name": "Kobelt K\u00e4ster KGaA",
+  "bill_to_address": "Beyerstr. 3677, 83003 Augsburg",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Support retainer",
+      "quantity": 4.0,
+      "unit_price": 525.57,
+      "amount": 2102.28
+    },
+    {
+      "description": "Legal review (hours)",
+      "quantity": 1.5,
+      "unit_price": 348.78,
+      "amount": 523.17
+    },
+    {
+      "description": "A4 copy paper, box of 5 reams",
+      "quantity": 20.0,
+      "unit_price": 56.59,
+      "amount": 1131.8
+    },
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 12.0,
+      "unit_price": 400.05,
+      "amount": 4800.6
+    },
+    {
+      "description": "On-site installation",
+      "quantity": 3.0,
+      "unit_price": 412.58,
+      "amount": 1237.74
+    },
+    {
+      "description": "27-inch monitor",
+      "quantity": 4.0,
+      "unit_price": 465.35,
+      "amount": 1861.4
+    }
+  ],
+  "subtotal": 11656.99,
+  "discount": 1165.7,
+  "shipping": 175.43,
+  "tax": 1489.77,
+  "total": 12156.49,
+  "payment_terms": "Net 14"
+}

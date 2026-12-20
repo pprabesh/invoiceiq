@@ -21,7 +21,7 @@ from rapidfuzz import fuzz
 from invoiceiq.schema import SCALAR_FIELDS, Invoice, LineItem
 
 ID_FIELDS = {"invoice_number", "po_number", "vendor_tax_id"}
-MONEY_FIELDS = {"subtotal", "discount", "tax", "total"}
+MONEY_FIELDS = {"subtotal", "discount", "shipping", "tax", "total"}
 DATE_FIELDS = {"invoice_date", "due_date"}
 TEXT_FIELDS = {"vendor_name", "vendor_address", "bill_to_name", "bill_to_address", "payment_terms"}
 EXACT_FIELDS = {"currency"}
@@ -44,7 +44,7 @@ def _norm_id(s: str) -> str:
 
 def field_correct(name: str, expected, actual) -> bool:
     """Is `actual` an acceptable answer for field `name`, given the label `expected`?"""
-    if name == "discount":  # "no discount" may come back as 0 or null
+    if name in ("discount", "shipping"):  # "none" may come back as 0 or null
         expected = expected or None
         actual = actual or None
     if isinstance(actual, str) and not actual.strip():

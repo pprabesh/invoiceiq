@@ -1,0 +1,32 @@
+{
+  "invoice_number": "RE-2026-0115",
+  "invoice_date": "2026-11-03",
+  "due_date": "2026-12-18",
+  "po_number": "PO-63333",
+  "vendor_name": "Etzler",
+  "vendor_address": "Blochstra\u00dfe 752, 03356 Prenzlau",
+  "vendor_tax_id": "DE835194145",
+  "bill_to_name": "Aumann",
+  "bill_to_address": "Hartungweg 66, 61997 Berlin",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Security audit",
+      "quantity": 2.0,
+      "unit_price": 3660.03,
+      "amount": 7320.06
+    },
+    {
+      "description": "Loyalty credit",
+      "quantity": 1.0,
+      "unit_price": -403.78,
+      "amount": -403.78
+    }
+  ],
+  "subtotal": 6916.28,
+  "discount": null,
+  "shipping": null,
+  "tax": 1314.09,
+  "total": 8230.37,
+  "payment_terms": "Net 45"
+}

@@ -30,6 +30,8 @@ def label(doc_id="inv_001") -> Invoice:
         ("po_number", None, "PO-12345", False),  # made-up value
         ("po_number", "PO-12345", None, False),  # missed value
         ("discount", None, 0, True),
+        ("shipping", None, 0, True),
+        ("shipping", 45.58, None, False),
         ("invoice_date", "2026-04-10", "2026-10-04", False),  # day/month swapped
         ("vendor_address", "Studio 8, Shaun Summit, S6 9RL", "Studio 8 Shaun Summit S6 9RL", True),
         ("vendor_name", "Singh, Slater and Hudson", "Singh Slater & Hudson", True),
@@ -117,3 +119,38 @@ def test_cli_help_runs():
         text=True,
     )
     assert r.returncode == 0 and "--extract" in r.stdout
+
+
+def test_hard_split_reports_accuracy_by_trap(tmp_path, monkeypatch, capsys):
+    """Simulate the classic mistake: reading 'Balance due' as the total on deposit invoices."""
+    import invoiceiq.extract as extract_mod
+
+    sys.path.insert(0, str(ROOT / "eval"))
+    import run_eval
+
+    out = tmp_path / "outputs"
+    monkeypatch.setattr(run_eval, "OUTPUT_DIR", out)
+    monkeypatch.setattr(run_eval, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(extract_mod, "OUTPUT_DIR", out)
+
+    manifest = json.loads((ROOT / "data" / "manifest.json").read_text())
+    hard = [e for e in manifest if e["split"] == "hard"]
+    (out / "haiku").mkdir(parents=True)
+    fields = [*Invoice.model_fields]
+    for e in hard:
+        inv = json.loads((ROOT / "data" / "labels" / f"{e['id']}.json").read_text())
+        if "deposit" in e["traps"]:
+            inv["total"] = round(inv["total"] / 2, 2)
+        notes = [{"field": f, "confidence": "high", "page": 1, "note": None} for f in fields]
+        payload = {"doc_id": e["id"], "model": "claude-haiku-5-5", "invoice": inv,
+                   "field_notes": notes}  # fmt: skip
+        (out / "haiku" / f"{e['id']}.json").write_text(json.dumps(payload))
+
+    run_eval.main(["--model", "haiku", "--split", "hard"])
+    m = json.loads((tmp_path / "results" / "haiku_hard.json").read_text())
+
+    assert m["n_scored"] == 15
+    assert m["by_trap"]["deposit"]["invoices_fully_correct"] == 0
+    assert m["by_trap"]["stamp"]["invoices_fully_correct"] == 1
+    assert m["review"]["auto_approved_with_errors"] == 0  # the total check catches every one
+    assert "Fully correct by trap: " in capsys.readouterr().out

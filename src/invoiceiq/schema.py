@@ -16,7 +16,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Confidence = Literal["high", "medium", "low"]
 
@@ -40,13 +40,27 @@ class Invoice(BaseModel):
     bill_to_address: str = Field(description="Bill-to address, lines joined with ', '")
     currency: str = Field(description="ISO 4217 currency code, e.g. USD, EUR, GBP")
     line_items: list[LineItem] = Field(description="Every billed line, across all pages")
-    subtotal: float = Field(description="Sum before discount and tax")
+    subtotal: float = Field(description="Sum of the line items, before discount, shipping and tax")
     discount: float | None = Field(description="Discount amount as a positive number; null if none")
-    tax: float = Field(description="Total tax amount; 0 if none")
-    total: float = Field(description="Amount due")
+    shipping: float | None = Field(
+        description="Shipping, freight or delivery charge listed below the subtotal; null if none"
+    )
+    tax: float = Field(description="Total tax amount, all tax lines added up; 0 if none")
+    total: float = Field(
+        description="Invoice total after discount, shipping and tax, before any deposit or "
+        "payment already received"
+    )
     payment_terms: str | None = Field(
         description="Payment terms as printed, e.g. 'Net 30'; null if none"
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _older_files(cls, data):
+        """Answer keys and saved outputs from before `shipping` existed load as no shipping."""
+        if isinstance(data, dict):
+            data.setdefault("shipping", None)
+        return data
 
 
 # Fields scored one by one in the eval (line items are scored separately).

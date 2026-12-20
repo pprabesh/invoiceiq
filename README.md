@@ -36,6 +36,16 @@ uv run python -m invoiceiq.extract data/pdfs/inv_004.pdf   # one invoice, printe
 `data/manifest.json` splits them into 10 **dev** invoices (used to tune prompts) and 30 **test**
 invoices (held out for the reported score).
 
+A separate **hard** split (`hard_001` to `hard_015`) adds what real invoices do: shipping
+below the subtotal, a deposit with a "Balance due" line, two tax lines, negative credit lines,
+a `$` that means AUD, tables without headings, distracting order and delivery dates, a
+"RECEIVED" stamp, and badly scanned pages. Each invoice lists its traps in the manifest, and
+the eval reports accuracy per trap:
+
+```bash
+make eval SPLIT=hard        # about $0.02 with Haiku
+```
+
 ## Review screen
 
 `make app` opens the clerk's review queue: the invoice page on the left, the extracted fields on
@@ -71,6 +81,6 @@ would be auto-approved and, most importantly, how many of those were wrong.
 4. [x] Evaluation harness
 5. [x] Streamlit review screen
 6. [x] Q&A across invoices with citations
-7. [ ] Results, demo and write-up
+7. [ ] Harder test invoices (done), then results, demo and write-up
 
 New terms are explained in plain language in [docs/CONCEPTS.md](docs/CONCEPTS.md).

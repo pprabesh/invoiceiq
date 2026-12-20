@@ -200,3 +200,46 @@ read-only mode, so even a badly written or malicious query cannot change data.
 
 **Citations.** Answers name the invoices (and pages) they came from, e.g. `[inv_003 p.2]`, so
 a person can check the source.
+
+## Step 7a: harder test invoices
+
+**Why a perfect score is a warning.** The first real run scored 100%. That does not mean the
+system is perfect; it means the test was too easy to tell good from bad. A useful eval has
+cases the system sometimes fails, so a change can move the number.
+
+**Edge cases and traps.** Real invoices do things our first 40 never did. Each hard invoice
+(`hard_001` to `hard_015`) carries 2 or 3 named traps, listed in `data/manifest.json`:
+
+| Trap | What the invoice does | What can go wrong |
+| --- | --- | --- |
+| `shipping` | a freight line below the subtotal | shipping added to the subtotal, or dropped |
+| `deposit` | "Invoice total", then "Less deposit", then "Balance due" | the balance due read as the total |
+| `multi_tax` | two tax lines (state + county, or VAT 19% + 7%) | only one tax line kept |
+| `credit_line` | a negative "Loyalty credit" line in the table | the minus sign lost, or the line skipped |
+| `symbol_currency` | only "$", but ABN, GST and an Australian address | USD instead of AUD |
+| `no_table_header` | item table with no column headings | quantity and price columns mixed up |
+| `distractor_dates` | order date and delivery date next to the invoice date | the wrong date picked |
+| `stamp` | a red "RECEIVED 12 NOV 2026" stamp | the stamp date read as the invoice date |
+| `messy_scan` | bad scanner: skew, blur, noise, dark edge, heavy JPEG | misread digits |
+
+**Error analysis by category.** The eval now reports "fully correct by trap", so instead of one
+number you see *which kind* of invoice fails. That tells you what to fix next (for example,
+one prompt sentence about deposits) and lets you prove the fix worked.
+
+**A separate hard split.** The hard set is its own split (`SPLIT=hard`), not mixed into dev or
+test. The standard numbers stay comparable with earlier runs, and the hard number is reported
+on its own.
+
+**Don't teach to the test.** If we tune the prompt by looking at the exact hard invoices and
+then report the score on those same invoices, the score flatters us. Honest practice: fix
+the *general* rule ("a deposit does not change the invoice total"), then confirm on invoices
+the prompt was not tuned on. The generator can make fresh hard invoices with a new `--seed`.
+
+**Schema evolution.** Shipping needed its own field, so the schema grew. Old files must still
+work: answer keys and saved outputs without `shipping` load as "no shipping", and an old
+`invoiceiq.db` gets the new column added in place (a small *migration*). This is called
+*backward compatibility*.
+
+**Defining the field precisely.** "Total" is ambiguous on an invoice with a deposit. We define
+it as the invoice total before any payment already received, and write that definition into
+the schema, because the field descriptions are part of what Claude reads.

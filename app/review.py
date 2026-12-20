@@ -48,11 +48,12 @@ LABELS = {
     "currency": "Currency",
     "subtotal": "Subtotal",
     "discount": "Discount",
+    "shipping": "Shipping",
     "tax": "Tax",
     "total": "Total",
     "payment_terms": "Payment terms",
 }
-MONEY = {"subtotal", "discount", "tax", "total"}
+MONEY = {"subtotal", "discount", "shipping", "tax", "total"}
 DATES = {"invoice_date", "due_date"}
 # Fields that may be null (an empty box means "not on the invoice").
 OPTIONAL = {
@@ -120,7 +121,8 @@ def queue_sidebar(conn) -> str | None:
 
 def export_csv(rows) -> bytes:
     cols = ["doc_id", "status", "invoice_number", "vendor_name", "invoice_date", "due_date",
-            "po_number", "currency", "subtotal", "discount", "tax", "total"]  # fmt: skip
+            "po_number", "currency", "subtotal", "discount", "shipping", "tax",
+            "total"]  # fmt: skip
     return pd.DataFrame([{c: r[c] for c in cols} for r in rows]).to_csv(index=False).encode()
 
 

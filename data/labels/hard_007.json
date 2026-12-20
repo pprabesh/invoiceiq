@@ -1,0 +1,32 @@
+{
+  "invoice_number": "INV-13959",
+  "invoice_date": "2026-05-23",
+  "due_date": "2026-07-07",
+  "po_number": "PO-96125",
+  "vendor_name": "Miller, Porter and Mendez",
+  "vendor_address": "650 Andrew Harbors, Mollybury, GU 45135",
+  "vendor_tax_id": "92-5926119",
+  "bill_to_name": "Gibson-Durham",
+  "bill_to_address": "410 Jonathan Canyon, West Mary, MS 66500",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ergonomic office chair",
+      "quantity": 5.0,
+      "unit_price": 632.53,
+      "amount": 3162.65
+    },
+    {
+      "description": "Loyalty credit",
+      "quantity": 1.0,
+      "unit_price": -469.73,
+      "amount": -469.73
+    }
+  ],
+  "subtotal": 2692.92,
+  "discount": null,
+  "shipping": null,
+  "tax": 208.7,
+  "total": 2901.62,
+  "payment_terms": "Net 45"
+}
