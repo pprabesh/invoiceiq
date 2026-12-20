@@ -44,6 +44,17 @@ logged and the invoice approved; approved invoices export to CSV.
 
 ![Review screen](docs/review-screen.png)
 
+## Ask questions across invoices
+
+```bash
+uv run python -m invoiceiq.qa "What is the combined total of all EUR invoices?"
+make qa-eval     # questions with known answers, scored automatically
+```
+
+Claude gets three tools and picks which to call: read-only SQL over the extracted data (for
+anything with numbers), keyword search over the invoice pages (for wording), and a duplicate
+check. The **Ask** page in `make app` does the same in the browser and shows the SQL it ran.
+
 ## How accuracy is measured
 
 `eval/run_eval.py` compares every extracted field with the answer key. IDs must match exactly
@@ -59,7 +70,7 @@ would be auto-approved and, most importantly, how many of those were wrong.
 3. [x] Validation rules and SQLite store
 4. [x] Evaluation harness
 5. [x] Streamlit review screen
-6. [ ] Q&A across invoices with citations
+6. [x] Q&A across invoices with citations
 7. [ ] Results, demo and write-up
 
 New terms are explained in plain language in [docs/CONCEPTS.md](docs/CONCEPTS.md).

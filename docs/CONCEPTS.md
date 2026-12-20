@@ -168,3 +168,35 @@ Claude's output. A date like "next Tuesday" is rejected before it reaches the da
 
 **Caching in Streamlit.** `@st.cache_data` remembers rendered page images, and
 `@st.cache_resource` keeps one database connection, so re-runs after every click stay fast.
+
+## Step 6: asking questions across invoices
+
+**RAG (retrieval-augmented generation).** Instead of hoping the model remembers your data,
+you *retrieve* the relevant pieces first and give them to the model, which then *generates*
+an answer grounded in them. Here the "retrieval" is two tools: SQL and page search.
+
+**Tool use / function calling.** We describe Python functions to Claude (name, purpose,
+parameters). Claude replies "call `query_invoices` with this SQL"; our code runs it locally
+and sends back the result; Claude continues. Claude never touches the database directly.
+
+**Agent.** A model that decides for itself which tools to call, in what order, until the
+question is answered. "Which vendor billed us the most in EUR, and are any of their invoices
+duplicates?" might take a SQL query, then the duplicate check, then a final answer.
+
+**Tool runner.** The Anthropic SDK helper that runs that loop for us: send the question, run
+whatever tool Claude asks for, send the result back, repeat (we cap it at 8 rounds).
+
+**Why SQL for numbers.** Language models are unreliable at adding up long lists. SQL is exact.
+So the instructions tell Claude to write SQL for any sum, count or filter. This "let the model
+plan, let code compute" split is a common production pattern.
+
+**BM25 (keyword search).** A classic search-ranking formula: pages that contain the query's
+words score higher, rare words count more than common ones, and very long pages are not
+over-rewarded. It needs no extra service or model. (Semantic search with embeddings is the
+usual upgrade when wording varies a lot; invoices use fairly standard words, so BM25 is enough.)
+
+**Read-only guard.** The SQL tool accepts only one `SELECT` and opens the database in
+read-only mode, so even a badly written or malicious query cannot change data.
+
+**Citations.** Answers name the invoices (and pages) they came from, e.g. `[inv_003 p.2]`, so
+a person can check the source.
