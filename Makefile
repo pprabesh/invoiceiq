@@ -1,7 +1,7 @@
 MODEL ?= haiku
 SPLIT ?= dev
 
-.PHONY: setup data extract pipeline eval app test lint
+.PHONY: setup data extract pipeline eval qa-eval app test lint
 
 setup:          ## install Python dependencies into .venv
 	uv sync
@@ -17,6 +17,9 @@ pipeline:       ## extract (or reuse outputs/), validate and store in invoiceiq.
 
 eval:           ## extract any missing invoices, then score against the labels (MODEL=, SPLIT=dev|test|all)
 	uv run python eval/run_eval.py --model $(MODEL) --split $(SPLIT) --extract
+
+qa-eval:        ## ask Claude questions with known answers about the invoices in invoiceiq.db
+	uv run python eval/qa_eval.py --model $(MODEL)
 
 app:            ## open the review screen in your browser (after make pipeline)
 	uv run streamlit run app/review.py

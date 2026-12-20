@@ -66,3 +66,14 @@ def test_auto_approved_filter_and_export(app):
     assert not at.exception
     assert at.sidebar.radio(key="doc").value == "inv_001"
     assert any("All checks passed" in s.value for s in at.success)
+
+
+def test_ask_page_renders(tmp_path, monkeypatch):
+    db = tmp_path / "t.db"
+    _seed(db)
+    monkeypatch.setenv("INVOICEIQ_DB", str(db))
+    at = AppTest.from_file(str(ROOT / "app" / "pages" / "ask.py"), default_timeout=30)
+    at.run()
+    assert not at.exception, at.exception
+    assert at.title[0].value == "Ask about your invoices"
+    assert at.button[0].disabled  # nothing to ask yet
